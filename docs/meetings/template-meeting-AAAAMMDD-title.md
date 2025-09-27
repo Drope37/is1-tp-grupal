@@ -1,17 +1,17 @@
 # Minuta de Reunión - [TÍTULO DE LA REUNIÓN]
 
-## Información General
+## Información de la Reunión
 
 | Campo | Valor |
 |-------|-------|
 | **Fecha de convocatoria** | [DD/MM/YYYY] |
-| **Hora de convocatoria** | [hh:mm] |
+| **Hora de convocatoria** | [HH:MM] |
 | **Fecha de reunión** | [DD/MM/YYYY] |
-| **Hora de inicio** | [hh:mm] |
+| **Hora de inicio** | [HH:MM] |
 | **Hora de finalización** | [HH:MM] |
 | **Lugar** | [Presencial/Virtual - especificar] |
 | **Modalidad** | [Presencial/Remota/Híbrida] |
-| **Duración** | [hh:mm] |
+| **Duración** | [X horas] |
 | **Redactor** | [Nombre del redactor] |
 
 ## Asistentes
@@ -76,7 +76,7 @@
 | Campo | Valor |
 |-------|-------|
 | **Fecha propuesta** | [DD/MM/YYYY] |
-| **Hora propuesta** | [hh:mm] |
+| **Hora propuesta** | [HH:MM] |
 | **Lugar** | [Presencial/Virtual - especificar] |
 | **Temas a tratar** | [Lista de temas pendientes] |
 

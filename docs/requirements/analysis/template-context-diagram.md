@@ -26,7 +26,7 @@ graph TB
     end
     
     subgraph "Our System"
-        S1[[Módulo [Nombre del Módulo]]]
+        S1[Módulo Nombre del Módulo]
     end
     
     U1 --> S1

@@ -30,7 +30,7 @@ classDiagram
     class UserRepository {
         +save(user: User): User
         +findById(id: String): User
-        +findAll(): List~User~
+        +findAll(): List[User]
         +deleteById(id: String): void
     }
     

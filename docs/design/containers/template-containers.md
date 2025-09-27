@@ -25,7 +25,7 @@ graph TB
         ES3[Base de Datos Externa]
     end
     
-    subgraph "Módulo [Nombre del Módulo]"
+    subgraph "Módulo Nombre del Módulo"
         subgraph "Contenedores de Aplicación"
             A1[API REST]
             A2[Servicio de Negocio]
