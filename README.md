@@ -10,11 +10,38 @@ Este repositorio corresponde al **trabajo práctivo grupal iterativo** de un _SQ
 
 ### Estructura
 ```
-/docs             ← documentación
-/docs/minutas     ← minutas
-/diagrams         ← diagramas (Mermaid/PlantUML/imagenes) si corresponde
-/src              ← código fuente con la implementación del backend (cuando corresponda)
+/docs                    ← documentación del proyecto
+/docs/minutas           ← minutas de reuniones y talleres
+/diagrams               ← diagramas (Mermaid/PlantUML/imágenes)
+/src                    ← código fuente del backend (cuando corresponda)
 README.md
 ```
 
-> Nota: Git no versiona carpetas **vacías**. Si necesitás que `/docs` se mantenga visible desde el inicio, podés agregar un archivo marcador (por ejemplo, `.gitkeep`) y quitarlo cuando ya haya contenido real.
+## Cómo empezar
+
+### Minutas de Reuniones
+
+Para crear una nueva minuta:
+
+1. **Copiar el template:** Clonar `docs/minutas/template-minuta-AAAAMMDD-titulo.md`
+2. **Renombrar el archivo:** Usar formato `minuta-YYYYMMDD-titulo-corto.md`
+   - Ejemplo: `minuta-20250115-planificacion-sprint1.md`
+3. **Completar la información:** Llenar todos los campos del template
+4. **Subir al repositorio:** Commitear y pushear los cambios
+
+### Template de Minutas
+
+El template incluye:
+- **Información de la reunión:** fecha, hora, lugar, asistentes
+- **Agenda previa:** puntos a tratar
+- **Detalle de la minuta:** resumen de cada tema
+- **Compromisos asumidos:** tabla con responsables y fechas
+- **Material complementario:** documentos y detalles adicionales
+- **Próximos pasos:** acciones pendientes
+
+### Diagramas
+
+Los diagramas se pueden crear usando:
+- **Mermaid** (recomendado para diagramas de flujo, secuencia, etc.)
+- **PlantUML** (para diagramas UML)
+- **Imágenes** (diagramas creados con herramientas externas)
