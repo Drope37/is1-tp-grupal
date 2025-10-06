@@ -1,4 +1,4 @@
-# Onion Model - [Nombre del Módulo]
+# Onion Model 
 
 ## Información del Documento
 
@@ -19,8 +19,9 @@
 | [Jose Ratio] | [Gerente de finanzas] | [Alto] | [Medio] | [Alto] | [Alto] |
 | [Jose Mercado] | [Gerente de marketing] | [Alto] | [Bajo] | [Alto] | [Alto] |
 | [Fernando Soluzzia] | [Gerente de operaciones] | [Alto] | [Medio] | [Alto] | [Alto] |
-| [Maximiliano Gandt] | [Responsable del area de proyectos] | [Alto] | [Bajo] | [Alto] | [Alto] |
-| [Augusto Aguanti] | [Jefe de soporte] | [Alto] | [Alto] | [Alto] | [Alto] |
+| [Maximiliano Gandt] | [Responsable del área de proyectos] | [Alto] | [Bajo] | [Alto] | [Alto] |
+| [Augusto Aguanti] | [Jefe de soporte] | [Alto] | [Bajo] | [Alto] | [Alto] |
+
 ### Capa Intermedia
 **Descripción:** Stakeholders con influencia moderada en el módulo.
 
@@ -33,14 +34,14 @@
 
 | Stakeholder | Rol | Interés | Poder | Legitimidad | Urgencia |
 |--------------|-----|--------|-------|-------------|---------|
-| [Juan zeo] | [CEO PSA] | [Alto] | [Alto] | [Alto] | [Alto] |
-| [Product Owner] | [Product owner] | [Medio] | [Bajo] | [Alto] | [Bajo] |
+| [Juan Zeo] | [CEO PSA] | [Alto] | [Alto] | [Alto] | [Alto] |
+| [Product Owner] | [Product owner] | [Medio] | [Bajo] | [Alto] | [Media] |
+| [Squad 1] | [Desarrolladores] | [Medio] | [Bajo] | [Alto] | [Media] |
+
 ## Diagrama de Stakeholders
 **Los stakeholders de azul son los identificados y los que están de blanco no.**
+
 ![Onion Model Diagram](./images/diagrams/onion-model.png)
-
-*Diagrama del modelo de capas de stakeholders para el módulo [Nombre del módulo]*
-
 
 ---
 
