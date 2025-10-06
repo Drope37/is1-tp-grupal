@@ -41,7 +41,7 @@
 ## Diagrama de Stakeholders
 **Los stakeholders de azul son los identificados y los que están de blanco no.**
 
-![Onion Model Diagram](./images/diagrams/onion-model.png)
+![Onion Model Diagram](../../../images/diagrams/onion-model.png)
 
 ---
 
