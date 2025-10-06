@@ -12,19 +12,22 @@
 | **Lugar** | [Virtual] |
 | **Modalidad** | [Remota] |
 | **Duración** | [0,5 horas] |
-| **Redactor** | [Cristian Ledesma] |
+| **Redactor** | [Squad 1 PSA] |
 
 ## Asistentes
 
 | Nombre | Rol | Asistencia |
 |--------|-----|------------|
 | Augusto Aguanti | Jefe de Soporte | ✅ Presente |
-| [Nombre 2] | [Rol/Responsabilidad] | ✅ Presente |
-| [Nombre 3] | [Rol/Responsabilidad] | ❌ Ausente |
+| Cristian Ledesma | Desarrollador | ✅ Presente |
+| Matías Ponce | Desarrollador | ✅ Presente |
+| Agustín Dubovitsky Otero | Desarrollador | ✅ Presente |
+| Esteban Dávila | Desarrollador | ✅ Presente |
+| Pedro Miguel | Desarrollador | ✅ Presente |
 
 ## Resumen Ejecutivo
 
-Aguanti describe la organizacion actual del soporte (Nivel 1, 2 y 3) y los principales problemas operativos que enfrenta hoy en PSA: dificultad para identificar rapidamente la version y customizaciones del cliente que llega a soporte, reproduccion de incidentes, falta de trazabilidad entre tickets y proceso de desarrollo, y ausencia de medicion del costo real de los fixes. Dispone las caracteristicas que necesita en una herramienta de tickets que automatice la captura del contexto del cliente, registre las interacciones, permita visualizarlos segun multiples criterios, siendo el mas destable tiempo restante para incumplir acuerdos SLA.
+Augusto Aguanti describe la organizacion actual del soporte (Nivel 1, 2 y 3) y los principales problemas operativos que enfrenta hoy en PSA: dificultad para identificar rapidamente la version y customizaciones del cliente que llega a soporte, reproduccion de incidentes, falta de trazabilidad entre tickets y proceso de desarrollo, y ausencia de medicion del costo real de los fixes. Dispone las caracteristicas que necesita en una herramienta de tickets que automatice la captura del contexto del cliente, registre las interacciones, permita visualizarlos segun multiples criterios, siendo el mas destable tiempo restante para incumplir acuerdos SLA.
 
 ## Agenda Previa
 
@@ -81,10 +84,10 @@ Se necesita ver en todo momento el SLA con cada cliente/ticket, de preferencia l
 
 | Campo | Valor |
 |-------|-------|
-| **Fecha propuesta** | [DD/MM/YYYY] |
+| **Fecha propuesta** | 09/10/2025 |
 | **Hora propuesta** | [HH:MM] |
-| **Lugar** | [Presencial/Virtual - especificar] |
-| **Temas a tratar** | [Lista de temas pendientes] |
+| **Lugar** | Virtual |
+| **Temas a tratar** | Meeting con Program Manager, Product Owner |
 
 ## Observaciones Adicionales
 
