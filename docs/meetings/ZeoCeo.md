@@ -20,16 +20,16 @@
 |--------|-----|------------|
 | [Juan Zeo] | [CEO PSA] | ✅ Presente |
 | [Cristian Ledesma] | [Desarrollador] | ✅ Presente |
-| [Matias Ponce] | [Desarrollador] | ✅ Presente |
-| [Agustin Dubovitsky Otero] | [Desarrollador] | ✅ Presente |
-| [Esteban Davila] | [Desarrollador] | ✅ Presente |
+| [Matías Ponce] | [Desarrollador] | ✅ Presente |
+| [Agustín Dubovitsky Otero] | [Desarrollador] | ✅ Presente |
+| [Esteban Dávila] | [Desarrollador] | ✅ Presente |
 | [Pedro Miguel] | [Desarrollador] | ✅ Presente |
 
 ## Resumen Ejecutivo
 
-Juan Zeo, sostiene que un gran problema dentro de la empresa es la baja madurez en la gestion de proyectos. Esto provoca desvios en presupuestos y retrasos en los proyectos, lo que se traduce a grandes perdidas de dinero.
-Tambien comento que no hay trazabilidad e informes suficientes sobre los proyectos, que le afectan a la hora de tomar desiciones gerenciales.  
-Para solucionar esto, pide un sistema simple e integrable, por el cual se facilite la gestion de los proyectos.
+Juan Zeo sostiene que un gran problema dentro de la empresa es la baja madurez en la gestión de proyectos. Esto provoca desvíos en presupuestos y retrasos en los proyectos, lo que se traduce en grandes pérdidas de dinero.  
+También comentó que no hay trazabilidad ni informes suficientes sobre los proyectos, lo que le afecta a la hora de tomar decisiones gerenciales.  
+Para solucionar esto, pide un sistema simple e integrable, que facilite la gestión de los proyectos.
 
 ## Agenda Previa
 
@@ -37,42 +37,46 @@ No hubo agenda previa. Este es el primer acercamiento al nuevo proyecto.
 
 ## Detalle de la Minuta
 
-### 1. [Multiples herramientas para gestion de proyectos]
-En las distintas areas de las empresas se utilizan distintas herrmientas para la gestion de proyectos, lo cual dificulta la recoleccion de informacion para realizar facturacion a clientes, dar soporte a usuarios, obtener reportes intergrados, etc.
-Se desea la centralizacion del sistema de gestion de proyectos, de forma de que se utilice el mismo para todas las areas.
+### 1. [Múltiples herramientas para gestión de proyectos]
+En las distintas áreas de la empresa se utilizan diversas herramientas para la gestión de proyectos, lo cual dificulta la recolección de información para realizar facturación a clientes, dar soporte a usuarios, obtener reportes integrados, etc.  
+Se desea la centralización del sistema de gestión de proyectos, de forma que se utilice el mismo para todas las áreas.
 
-### 2. [Vision consolidada]
-Como se hablo en el resumen, se dificulta la trazabilidad en los proyectos, y afecta a Juan Zeo en la toma de decisiones gerenciales. Se necesita que este nuevo sistema de gestion de proyectos provea trazabilidad del estado de cada proyecto, y que se puedan realizar informes para facilitar consultas sobre el mismo.
-Juan necesita saber quien trabaja en que, el avance de cada proyecto y diferenciar proyectos internos con externos
+### 2. [Visión consolidada]
+Como se mencionó en el resumen, se dificulta la trazabilidad en los proyectos y esto afecta a Juan Zeo en la toma de decisiones gerenciales.  
+Se necesita que este nuevo sistema de gestión de proyectos provea trazabilidad del estado de cada proyecto y que permita generar informes que faciliten las consultas sobre los mismos.  
+Juan necesita saber quién trabaja en qué, el avance de cada proyecto y poder diferenciar proyectos internos de externos.
 
 ### 3. [Alcance a largo plazo]
-En principio, el sistema sera utilizado dentro de PSA, pero a largo plazo se quiere comercializar. El sistema debe estar medio customizado para PSA pero al alcance de realizar pequenios cambios para que luego sea mas generalizado y se venda a otras empresas. Desea superar al competidor principal, Odoo. Para dimensionar la ventaja competitiva, se desea charlar con el area de marketing
+En principio, el sistema será utilizado dentro de PSA, pero a largo plazo se busca comercializarlo.  
+El sistema debe estar parcialmente personalizado para PSA, pero con la posibilidad de realizar pequeños cambios que lo hagan más generalizable y apto para vender a otras empresas.  
+Se desea superar al competidor principal, Odoo. Para dimensionar la ventaja competitiva, se planea coordinar una reunión con el área de marketing.
 
 ## Compromisos Asumidos
 
 | Responsable | Compromiso | Fecha límite | Estado |
 |-------------|------------|--------------|--------|
-| [Cristian Ledesma] | [Desarrollo del sistema de gestion de proyectos] | [01/12/2025] | [Pendiente] |
-| [Matias Ponce] | [Desarrollo del sistema de gestion de proyectos] | [01/12/2025] | [Pendiente] |
-| [Agustin Dubovitsky Otero] | [Desarrollo del sistema de gestion de proyectos] | [01/12/2025] | [Pendiente] |
-| [Esteban Davila] | [Desarrollo del sistema de gestion de proyectos] | [01/12/2025] | [Pendiente] |
-| [Pedro Miguel] | [Desarrollo del sistema de gestion de proyectos] | [01/12/2025] | [Pendiente] |
+| [Cristian Ledesma] | [Desarrollo del sistema de gestión de proyectos] | [01/12/2025] | [Pendiente] |
+| [Matías Ponce] | [Desarrollo del sistema de gestión de proyectos] | [01/12/2025] | [Pendiente] |
+| [Agustín Dubovitsky Otero] | [Desarrollo del sistema de gestión de proyectos] | [01/12/2025] | [Pendiente] |
+| [Esteban Dávila] | [Desarrollo del sistema de gestión de proyectos] | [01/12/2025] | [Pendiente] |
+| [Pedro Miguel] | [Desarrollo del sistema de gestión de proyectos] | [01/12/2025] | [Pendiente] |
 
 ## Material Complementario
 
 ### Documentos y Recursos
-- [Enlace a la grabacion:]
+- [Enlace a la grabación]
 
 ### Detalles Adicionales
-Juan Zeo, comento que las mesas de ayuda dejan colgados a los clientes, estaria bueno charlar con soporte para ver por que sucede.
+Juan Zeo comentó que las mesas de ayuda suelen dejar colgados a los clientes.  
+Sería conveniente charlar con el área de soporte para entender por qué sucede.
 
 ## Próximos Pasos
 
-- [ ] [Entrevista con seccion de finanzas] - Responsable: [Cristian Ledesma] - Fecha: [18/09/2025]
-- [ ] [Entrevista con seccion de finanzas] - Responsable: [Matias Ponce] - Fecha: [18/09/2025]
-- [ ] [Entrevista con seccion de finanzas] - Responsable: [Agustin Dubovitsky Otero] - Fecha: [18/09/2025]
-- [ ] [Entrevista con seccion de finanzas] - Responsable: [Esteban Davila] - Fecha: [18/09/2025]
-- [ ] [Entrevista con seccion de finanzas] - Responsable: [Pedro Miguel] - Fecha: [18/09/2025]
+- [ ] [Entrevista con sección de finanzas] - Responsable: [Cristian Ledesma] - Fecha: [18/09/2025]  
+- [ ] [Entrevista con sección de finanzas] - Responsable: [Matías Ponce] - Fecha: [18/09/2025]  
+- [ ] [Entrevista con sección de finanzas] - Responsable: [Agustín Dubovitsky Otero] - Fecha: [18/09/2025]  
+- [ ] [Entrevista con sección de finanzas] - Responsable: [Esteban Dávila] - Fecha: [18/09/2025]  
+- [ ] [Entrevista con sección de finanzas] - Responsable: [Pedro Miguel] - Fecha: [18/09/2025]
 
 ## Próxima Reunión
 
@@ -81,7 +85,7 @@ Juan Zeo, comento que las mesas de ayuda dejan colgados a los clientes, estaria 
 | **Fecha propuesta** | [18/09/2025] |
 | **Hora propuesta** | [20:00] |
 | **Lugar** | [Virtual] |
-| **Temas a tratar** | [Insight en el area de finanzas] |
+| **Temas a tratar** | [Insight en el área de finanzas] |
 
 ---
 
