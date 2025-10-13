@@ -85,4 +85,4 @@ No se registran observaciones adicionales
 ---
 
 **Fecha de creación:** 06/10/2025  
-**Última actualización:** 06/10/2025
+**Última actualización:** 13/10/2025
