@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Módulo** | [Onion model] |
-| **Squad** | [squad 1] |
-| **Fecha de creación** | [06/10/2025] |
-| **Última actualización** | [06/10/2025] |
+| **Módulo** | Onion model |
+| **Squad** | Squad 1 |
+| **Fecha de creación** | 06/10/2025 |
+| **Última actualización** | 13/10/2025 |
 
 ## Modelo de Capas de Stakeholders
 
@@ -16,27 +16,27 @@
 
 | Stakeholder | Rol | Interés | Poder | Legitimidad | Urgencia |
 |--------------|-----|--------|-------|-------------|---------|
-| [Jose Ratio] | [Gerente de finanzas] | [Alto] | [Medio] | [Alto] | [Alto] |
-| [Jose Mercado] | [Gerente de marketing] | [Alto] | [Bajo] | [Alto] | [Alto] |
-| [Fernando Soluzzia] | [Gerente de operaciones] | [Alto] | [Medio] | [Alto] | [Alto] |
-| [Maximiliano Gandt] | [Responsable del área de proyectos] | [Alto] | [Bajo] | [Alto] | [Alto] |
-| [Augusto Aguanti] | [Jefe de soporte] | [Alto] | [Bajo] | [Alto] | [Alto] |
+| Jose Ratio | Gerente de finanzas | Alto | Medio | Alto | Alto |
+| Jose Mercado | Gerente de marketing | Alto | Bajo | Alto | Alto |
+| Fernando Soluzzia | Gerente de operaciones | Alto | Medio | Alto | Alto |
+| Maximiliano Gandt | Responsable del área de proyectos | Alto | Bajo | Alto | Alto |
+| Augusto Aguanti | Jefe de soporte | Alto | Bajo | Alto | Alto |
 
 ### Capa Intermedia
 **Descripción:** Stakeholders con influencia moderada en el módulo.
 
 | Stakeholder | Rol | Interés | Poder | Legitimidad | Urgencia |
 |--------------|-----|--------|-------|-------------|---------|
-| [Empresas externas] | [Comprador] | [Medio] | [Bajo] | [Medio] | [Medio] |
+| Empresas externas | Comprador | Medio | Bajo | Medio | Medio |
 
 ### Capa Externa
 **Descripción:** Stakeholders con menor influencia directa pero que pueden afectar el contexto.
 
 | Stakeholder | Rol | Interés | Poder | Legitimidad | Urgencia |
 |--------------|-----|--------|-------|-------------|---------|
-| [Juan Zeo] | [CEO PSA] | [Alto] | [Alto] | [Alto] | [Alto] |
-| [Product Owner] | [Product owner] | [Medio] | [Bajo] | [Alto] | [Media] |
-| [Squad 1] | [Desarrolladores] | [Medio] | [Bajo] | [Alto] | [Media] |
+| Juan Zeo | CEO PSA | Alto | Alto | Alto | Alto |
+| Product Owner | Product owner | Medio | Bajo | Alto | Media |
+| Squad 1 | Desarrolladores | Medio | Bajo | Alto | Media |
 
 ## Diagrama de Stakeholders
 **Los stakeholders de azul son los identificados y los que están de blanco no.**
