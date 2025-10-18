@@ -4,15 +4,15 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Fecha de convocatoria** | [18/09/2025] |
-| **Hora de convocatoria** | [18:30] |
-| **Fecha de reunión** | [18/09/2025] |
-| **Hora de inicio** | [21:00] |
-| **Hora de finalización** | [21:24] |
-| **Lugar** | [Virtual] |
-| **Modalidad** | [Remota] |
-| **Duración** | [24 minutos] |
-| **Redactor** | [Squad 1 PSA] |
+| **Fecha de convocatoria** | 18/09/2025 |
+| **Hora de convocatoria** | 18:30 |
+| **Fecha de reunión** | 18/09/2025 |
+| **Hora de inicio** | 21:00 |
+| **Hora de finalización** | 21:24 |
+| **Lugar** | Virtual |
+| **Modalidad** | Remota |
+| **Duración** | 24 minutos |
+| **Redactor** | Squad 1 |
 
 ## Asistentes
 
@@ -33,8 +33,7 @@ Con esto, nos pide que en el sistema se visibilice la información de los próxi
 
 ## Agenda Previa
 
-- [ ] Reunión con Juan Zeo (CEO)
-- [ ] Reunión con José Ratio (Gerente de finanzas)
+No se registra agenda previa 
 
 ## Detalle de la Minuta
 
@@ -53,11 +52,11 @@ Para poder cumplir con esto, necesita saber en qué fechas se liberan los recurs
 
 | Responsable | Compromiso | Fecha límite | Estado |
 |-------------|-------------|--------------|--------|
-| Cristian Ledesma | Desarrollo del sistema de administración de recursos | [01/12/2025] | [Pendiente] |
-| Matías Ponce | Desarrollo del sistema de administración de recursos | [01/12/2025] | [Pendiente] |
-| Agustín Dubovitsky Otero | Desarrollo del sistema de administración de recursos | [01/12/2025] | [Pendiente] |
-| Esteban Dávila | Desarrollo del sistema de administración de recursos | [01/12/2025] | [Pendiente] |
-| Pedro Miguel | Desarrollo del sistema de administración de recursos | [01/12/2025] | [Pendiente] |
+| Cristian Ledesma | Desarrollo del sistema de administración de recursos | 01/12/2025 | Pendiente |
+| Matías Ponce | Desarrollo del sistema de administración de recursos | 01/12/2025 | Pendiente |
+| Agustín Dubovitsky Otero | Desarrollo del sistema de administración de recursos | 01/12/2025 | Pendiente |
+| Esteban Dávila | Desarrollo del sistema de administración de recursos | 01/12/2025 | Pendiente |
+| Pedro Miguel | Desarrollo del sistema de administración de recursos | 01/12/2025 | Pendiente |
 
 ## Material Complementario
 
@@ -80,12 +79,12 @@ Igualmente aclaró que luego se hará un análisis comparativo con el producto r
 
 | Campo | Valor |
 |-------|-------|
-| **Fecha propuesta** | [25/09/2025] |
-| **Hora propuesta** | [20:00] |
-| **Lugar** | [Virtual]|
-| **Temas a tratar** | [Insight del departamente de Operaciones] |
+| **Fecha propuesta** | 25/09/2025 |
+| **Hora propuesta** | 20:00 |
+| **Lugar** | Virtual|
+| **Temas a tratar** | Insight del departamente de Operaciones |
 
 ---
 
-**Fecha de creación:** [06/10/2025]  
-**Última actualización:** [06/10/2025]
+**Fecha de creación:** 06/10/2025  
+**Última actualización:** 13/10/2025
