@@ -4,15 +4,15 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Fecha de convocatoria** | [DD/MM/YYYY] |
-| **Hora de convocatoria** | [HH:MM] |
-| **Fecha de reunión** | [02/10/2025] |
-| **Hora de inicio** | [20:15] |
-| **Hora de finalización** | [20:45] |
-| **Lugar** | [Virtual] |
-| **Modalidad** | [Remota] |
-| **Duración** | [0,5 horas] |
-| **Redactor** | [Squad 1 PSA] |
+| **Fecha de convocatoria** | 02/10/2025 |
+| **Hora de convocatoria** | 20:00 |
+| **Fecha de reunión** | 02/10/2025 |
+| **Hora de inicio** | 20:15 |
+| **Hora de finalización** | 20:45 |
+| **Lugar** | Virtual |
+| **Modalidad** | Remota |
+| **Duración** | 0,5 horas |
+| **Redactor** | Squad 1 |
 
 ## Asistentes
 
@@ -31,10 +31,7 @@ Augusto Aguanti describe la organizacion actual del soporte (Nivel 1, 2 y 3) y l
 
 ## Agenda Previa
 
-- [ ] [Punto 1 de la agenda]
-- [ ] [Punto 2 de la agenda]
-- [ ] [Punto 3 de la agenda]
-- [ ] [Punto 4 de la agenda]
+No se registra agenda previa 
 
 ## Detalle de la Minuta
 
@@ -58,27 +55,19 @@ Se necesita ver en todo momento el SLA con cada cliente/ticket, de preferencia l
 
 ## Compromisos Asumidos
 
-| Responsable | Compromiso | Fecha límite | Estado |
-|-------------|------------|--------------|--------|
-| [Nombre] | [Descripción del compromiso] | [DD/MM/YYYY] | [Pendiente/En progreso/Completado] |
-| [Nombre] | [Descripción del compromiso] | [DD/MM/YYYY] | [Pendiente/En progreso/Completado] |
-| [Nombre] | [Descripción del compromiso] | [DD/MM/YYYY] | [Pendiente/En progreso/Completado] |
+No se registran compromisos asumidos
 
 ## Material Complementario
 
 ### Documentos y Recursos
-- [Enlace o referencia a documento 1]
-- [Enlace o referencia a documento 2]
-- [Enlace o referencia a documento 3]
+No se registran documentos o recursos
 
 ### Detalles Adicionales
-[Información adicional, notas técnicas, referencias, o cualquier detalle que complemente la minuta pero que no sea esencial para el resumen principal]
+No se registran detalles adicionales 
 
 ## Próximos Pasos
 
-- [ ] [Acción 1] - Responsable: [Nombre] - Fecha: [DD/MM/YYYY]
-- [ ] [Acción 2] - Responsable: [Nombre] - Fecha: [DD/MM/YYYY]
-- [ ] [Acción 3] - Responsable: [Nombre] - Fecha: [DD/MM/YYYY]
+No se registran proximos pasos
 
 ## Próxima Reunión
 
@@ -91,9 +80,9 @@ Se necesita ver en todo momento el SLA con cada cliente/ticket, de preferencia l
 
 ## Observaciones Adicionales
 
-[Espacio para observaciones, comentarios o información adicional relevante]
+No se registran observaciones adicionales
 
 ---
 
-**Fecha de creación:** [06/10/2025]  
-**Última actualización:** [06/10/2025]
+**Fecha de creación:** 06/10/2025  
+**Última actualización:** 13/10/2025
