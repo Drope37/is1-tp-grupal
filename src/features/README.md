@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |-------|-------|
-| **Módulo** | [Nombre del módulo] |
-| **Squad** | [Nombre del squad] |
-| **Fecha de creación** | [DD/MM/YYYY] |
-| **Última actualización** | [DD/MM/YYYY] |
+| **Módulo** | Finanzas |
+| **Squad** | squad 1 |
+| **Fecha de creación** | 20/10/2025 |
+| **Última actualización** | 20/10/2025 |
 
 ## Estructura de Feature Files
 
@@ -27,8 +27,9 @@ src/features/
 
 | Código HDU | Feature File | Escenarios | Estado |
 |------------|--------------|------------|--------|
-| US-001 | [feature-name].feature | [Número] | [Completado/En progreso] |
-| US-002 | [another-feature].feature | [Número] | [Completado/En progreso] |
+| US-001 | facturacion-automatica.feature | 2 | [Completado/En progreso] |
+| US-002 | reportes-costos.feature | 2 | [Completado/En progreso] |
+| US-003 | configuracion-costos.feature | 2 | [Completado/En progreso] |
 
 ## Formato de Feature Files
 
