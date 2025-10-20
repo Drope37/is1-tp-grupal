@@ -11,7 +11,7 @@
 
 ## Diagrama del Modelo de Dominio
 
-![Domain Model Diagram](../../../images/diagrams/modelo-de-dominio.drawio.svg)
+![Domain Model Diagram](../../../images/diagrams/domain-model.drawio.svg)
 
 *Diagrama del modelo de dominio para el módulo de finanzas*
 
