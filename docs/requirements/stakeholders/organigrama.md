@@ -2,12 +2,12 @@
 
 ## Información del Documento
 
-| Campo | Valor |
-|-------|-------|
-| **Módulo** | Organigrama |
-| **Squad** | Squad 1 |
-| **Fecha de creación** | 06/10/2025 |
-| **Última actualización** | 13/10/2025 |
+| Campo 				   | Valor |
+|--------------------------|-------|
+| **Módulo** 			   | [Organigrama] |
+| **Squad** 			   | [squad 1]     |
+| **Fecha de creación**    | [06/10/2025]  |
+| **Última actualización** | [18/10/2025]  |
 
 ## Diagrama Organizacional
 
@@ -15,26 +15,27 @@
 graph TD
     A[CEO] --> B[Gerencia de operaciones]
     A --> C[Gerencia de finanzas]
-    B --> D[Gerencia de soporte]
+    B --> D[Gerencia de soporte ]
     B --> E[Gerencia de proyectos]
-    C --> F[Gerencia de marketing]
-    E --> G[Product owner]
+    A --> F[Gerencia de marketing ]
+    E --> G[Product owner ]
     G --> H[Desarrolladores]
 ```
 
 ## Roles Principales
 
-| Rol | Responsabilidades |
-|-----|------------------|
-| CEO | Toma decisiones gerenciales sobre la empresa |
-| Gerencia de operaciones | Está a cargo de que se ejecuten las operaciones dentro de la empresa de forma eficaz |
-| Gerencia de soporte | Administra y deriva tickets de problemas |
-| Gerencia de proyectos | Administra los recursos y cumplimientos de los distintos proyectos |
-| Gerencia de marketing | Se encarga de la venta de productos a los distintos clientes |
-| Product owner | Guía a los desarrolladores entrega a entrega, para que cumplan con el desarrollo del sistema |
-| Desarrolladores | Serán quienes llevarán a cabo el desarrollo del nuevo sistema a producir |
+| Rol 						                    | Responsabilidades |
+|-----------------------------------------------|-------------------|
+| [CEO (Juan Zeo)] 								| [Toma decisiones gerenciales sobre la empresa] |
+| [Gerencia de operaciones (Fernando Soluzzia)] | [Está a cargo de que se ejecuten las operaciones dentro de la empresa de forma eficaz] |
+| [Gerencia de soporte (Augusto Aguanti)] 		| [Administra y deriva tickets de problemas] |
+| [Gerencia de proyectos (Maximiliano Gandt)] 	| [Administra los recursos y cumplimientos de los distintos proyectos] |
+| [Gerencia de marketing (José Mercado)] 		| [Se encarga de la venta de productos a los distintos clientes] |
+| [Gerencia de finanzas (José Ratio)]  			| [Responsable de planificar, dirigir y controlar todas las actividades financieras de PSA] |
+| [Product owner (Tomás Bruneresqui)] 			| [Nexo entre el negocio y el equipo de desarrollo. Su misión principal es maximizar el valor del producto que desarrolla el equipo] |
+| [Desarrolladores] 							| [Serán quienes llevarán a cabo el desarrollo del nuevo sistema a producir] |
 
 ---
 
-**Versión:** 1.0  
-**Estado:** Borrador
+**Versión:** 2.0  
+**Estado:** [Borrador]
