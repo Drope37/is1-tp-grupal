@@ -16,7 +16,7 @@
 **Descripción:** Registrar las tarifas de costo por hora para cada nivel de seniority para poder asociarles un período de vigencia y así evitar la carga manual repetitiva y asegurar que los cálculos de costos usen siempre los valores correctos.
 
 **Prototipo:**
-- **Wireframe:** https://www.figma.com/site/L6xm6nYKjsAOz5S5fwMDV1/Costos-de-mano-de-obra?node-id=0-4&t=yjV3cqd8CtN18a3b-1
+- **Wireframe:** https://www.figma.com/site/kEf4YLBQqc9ve6ftAB9cVv/Costos-de-mano-de-obra--Copy-?node-id=0-1&t=AGgZqOeDfkXHQppn-1
 - **Mockup:** [Enlace a mockup - Figma/Sketch/etc.]
 - **Prototipo Interactivo:** [Enlace a prototipo - Figma/InVision/etc.]
 
