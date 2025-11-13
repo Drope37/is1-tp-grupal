@@ -7,7 +7,7 @@
 | **Módulo** | Finanzas |
 | **Squad** | Squad 1 |
 | **Fecha de creación** | 06/11/2025 |
-| **Última actualización** | 06/11/2025 |
+| **Última actualización** | 13/11/2025 |
 
 ## Diagrama de Contexto (C4 Nivel 1)
 
@@ -29,6 +29,7 @@ graph TB
     U1 -- "Configura tarifas, registra ingresos/egresos y consulta reportes" --> S1
     S1 -- "Consulta horas trabajadas y seniority de empleados" --> ES1
     S1 -- "Envía hitos de facturación e información contable" --> ES2
+    ES1 -- "Consulta costos mensuales" --> S1
 ```
 
 *Diagrama de contexto del módulo Finanzas mostrando las interacciones con usuarios y sistemas externos*
@@ -51,7 +52,7 @@ graph TB
 ### Sistemas Externos
 | Sistema | Descripción | Tipo de Interacción |
 |---------|-------------|-------------------|
-| Módulo Gestión Carga de Horas | Sistema que gestiona las horas trabajadas por los empleados en cada proyecto | API |
+| Módulo Gestión Carga de Horas | Sistema que gestiona las horas trabajadas. Nuestro módulo le consulta horas y ellos consultan los costos mensuales | API |
 | Sistema ERP | Software de planificación de recursos empresariales existente en PSA | API |
 
 ## Notas Adicionales
