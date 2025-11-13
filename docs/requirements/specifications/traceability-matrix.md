@@ -14,7 +14,7 @@
 | Código HDU | Título HDU | Minuta | Fecha Minuta | Estado | Observaciones |
 |------------|------------|--------|--------------|--------|---------------|
 | US-001 | Configurar costos de M.O. | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | 16/10/2025 | Aprobada | Requisito clave (vigencias y seniority) |
-| US-002 | Registrar costos operativos | Requisito clave (vigencias y seniority). | 16/10/2025 | Aprobada | Costos no M.O. (licencias, infra). Fuera del MVP |
+| US-002 | Registrar costos operativos | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | 16/10/2025 | Aprobada | Costos no M.O. (licencias, infra). Fuera del MVP |
 | US-003 | Registrar ingresos por licencias | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | 16/10/2025 | Aprobada | Ingreso por producto/licencia. Fuera del MVP |
 | US-004 | Registrar ingresos por implementación | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | 16/10/2025 | Aprobada | Ingreso por implementación (Fixed/T&M). Fuera del MVP |
 | US-005 | Reporte de costos por proyecto | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | 16/10/2025 | Aprobada | Core del MVP |
