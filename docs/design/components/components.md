@@ -53,8 +53,10 @@ graph TB
     %% Flujo de Reporte de Costos (US-005, US-006)
     A1 -- "API Request (GET Reporte)" --> C2
     C2 -- "Usa" --> S2
-    S2 -- "Usa" --> R1      %% Para obtener las tarifas de costo
-    S2 -- "Usa" --> CL1     %% Para obtener las horas y seniority
+    %% El servicio usa el repo para obtener las tarifas de costo
+    S2 -- "Usa" --> R1
+    %% El servicio usa el cliente para obtener las horas y seniority
+    S2 -- "Usa" --> CL1     
     CL1 -- "API Request (GET Horas)" --> ES1
 
     %% Flujo de Exposición de Costos
