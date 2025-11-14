@@ -1,9 +1,9 @@
 package psa.finanzas.infrastructure.repository;
 import java.sql.*;
 public class DBConnection {
-    private static final String URL = "jdbc:postgresql://localhost:5432/nombre_de_tu_db";
-    private static final String USUARIO = "tu_usuario";
-    private static final String CONTRASENA = "tu_contrasena";
+    private static final String URL = "jdbc:postgresql://localhost:5432/psa";
+    private static final String USUARIO = "admin";
+    private static final String CONTRASENA = "admin";
     private static final String CON_CERRADA = "Conexión cerrada.";
     private static final String ERR_CON_CERRADA = "Error al cerrar la conexión: ";
 
