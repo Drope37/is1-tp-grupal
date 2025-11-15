@@ -15,4 +15,7 @@ public class Recurso {
         this.rol = rol;
     }
 
+    public String getId() {
+        return id;
+    }
 }
