@@ -3,11 +3,9 @@ package psa.finanzas.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-
-import psa.finanzas.config.RestTemplateConfig;
-import java.psa.finanzas.domain.Proyecto;
-import java.psa.finanzas.domain.Recurso;
-import java.psa.finanzas.domain.Rol;
+import psa.finanzas.domain.Proyecto;
+import psa.finanzas.domain.Recurso;
+import psa.finanzas.domain.Rol;
 import java.util.Arrays;
 import java.util.List;
 
