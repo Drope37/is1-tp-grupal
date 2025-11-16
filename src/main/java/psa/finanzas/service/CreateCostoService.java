@@ -17,7 +17,7 @@ public class CreateCostoService {
         Connection conn = null;
         try {
             conn = dbConnection.getConnection();
-            if(verificar_fechas(conn, desde, hasta, rol)){
+            if(!verificar_fechas(conn, desde, hasta, rol)){
                 return;
             }
             PreparedStatement ps = conn.prepareStatement(QUERY);
