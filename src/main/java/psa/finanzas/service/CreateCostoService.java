@@ -13,15 +13,13 @@ public class CreateCostoService {
         this.dbConnection = dbConnection;
     }
 
-    public void crear_costo(LocalDate desde, LocalDate hasta, String cost, String rol) throws SQLException {
+    public void crear_costo(String id, LocalDate desde, LocalDate hasta, String cost, String rol) throws SQLException {
         Connection conn = null;
         try {
             conn = dbConnection.getConnection();
-            conn.setAutoCommit(false);
-
-            verificar_fechas(conn, desde, hasta, rol);
-
-            String id = UUID.randomUUID().toString();
+            if(verificar_fechas(conn, desde, hasta, rol)){
+                return;
+            }
             PreparedStatement ps = conn.prepareStatement(QUERY);
             ps.setString(1, id);
             ps.setDate(2, Date.valueOf(desde));
@@ -29,14 +27,9 @@ public class CreateCostoService {
             ps.setString(4, cost);
             ps.setString(5, rol);
             ps.executeUpdate();
-
-            conn.commit();
-
+            conn.close();
         } catch (SQLException e) {
-            if (conn != null) conn.rollback();
             throw e;
-        } finally {
-            if (conn != null) conn.close();
         }
     }
 
