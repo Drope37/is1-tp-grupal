@@ -1,5 +1,7 @@
 package psa.finanzas.infrastructure.repository;
 import java.sql.*;
+import java.time.LocalDate;
+
 public class DBConnection {
     private static final String URL = "jdbc:postgresql://localhost:5432/psa";
     private static final String USUARIO = "admin";
@@ -45,13 +47,15 @@ public class DBConnection {
             Statement stmt = conn.createStatement();
             String sql = "INSERT INTO costo_roles(id_costo, fecha_inicio, fecha_fin, costo, id_rol) VALUES (?, ?, ?, ?::money, ?)";
             PreparedStatement ps = conn.prepareStatement(sql);
+            LocalDate hoy = LocalDate.now();
+            LocalDate dentroDeUnMes = hoy.plusMonths(1);
             ps.setString(1, "costo_1");
-            ps.setDate(2, new java.sql.Date(new java.util.Date().getTime()));
-            ps.setDate(3, new java.sql.Date(new java.util.Date().getTime()));
+            ps.setDate(2, java.sql.Date.valueOf(hoy));
+            ps.setDate(3, java.sql.Date.valueOf(dentroDeUnMes));
             ps.setString(4, "1.00");
             ps.setString(5, "rol_1");
             ps.executeUpdate();
-        }catch (SQLException e) {
+        } catch (SQLException e) {
             System.err.println("Error creando tablas: " + e.getMessage());
             throw e;
         }
