@@ -1,7 +1,7 @@
-package java.psa.finanzas.domain;
+package psa.finanzas.domain;
 
 public class Recurso {
-    private String id;
+    private final String id;
     private String nombre;
     private String apellido;
     private int dni;
