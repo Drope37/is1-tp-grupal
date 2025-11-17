@@ -1,7 +1,10 @@
 package psa.finanzas.infrastructure.repository;
+import org.springframework.stereotype.Component;
+
 import java.sql.*;
 import java.time.LocalDate;
 
+@Component
 public class DBConnection {
     private static final String URL = "jdbc:postgresql://localhost:5432/psa";
     private static final String USUARIO = "admin";

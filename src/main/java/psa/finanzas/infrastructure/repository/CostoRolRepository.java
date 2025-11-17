@@ -24,7 +24,7 @@ public class CostoRolRepository {
     public List<CostoRol> obtenerCostosVigentes() {
         List<CostoRol> res = new ArrayList<>();
         String query = "SELECT id_rol, costo, fecha_inicio " +
-                "FROM costo_rol WHERE CURRENT_DATE BETWEEN fecha_inicio AND fecha_fin";
+                "FROM costo_roles WHERE CURRENT_DATE BETWEEN fecha_inicio AND fecha_fin";
 
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(query);
