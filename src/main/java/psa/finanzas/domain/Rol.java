@@ -1,4 +1,4 @@
-package java.psa.finanzas.domain;
+package psa.finanzas.domain;
 
 public class Rol {
     private String id;

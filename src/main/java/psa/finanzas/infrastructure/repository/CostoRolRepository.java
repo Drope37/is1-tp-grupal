@@ -1,0 +1,67 @@
+package psa.finanzas.infrastructure.repository;
+
+import org.springframework.stereotype.Repository;
+import psa.finanzas.domain.CostoRol;
+import psa.finanzas.domain.Rol;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public class CostoRolRepository {
+    private final DBConnection db;
+
+    public CostoRolRepository(DBConnection db) {
+        this.db = db;
+    }
+
+    public List<CostoRol> obtenerCostosVigentes() {
+        List<CostoRol> res = new ArrayList<>();
+        String query = "SELECT id_rol, costo, fecha_inicio " +
+                "FROM costo_roles WHERE CURRENT_DATE BETWEEN fecha_inicio AND fecha_fin";
+
+        try (Connection conn = db.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                String rolId = rs.getString("id_rol");
+                double costo = rs.getDouble("costo");
+                LocalDate fecha = rs.getDate("fecha_inicio").toLocalDate();
+
+                res.add(new CostoRol(rolId, costo, fecha));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al obtener los costos", e);
+        }
+        return res;
+    }
+
+    public CostoRol obtenerCostoPorRol(String rolId) {
+        String query = "SELECT costo, fecha_inicio " +
+                        "FROM costo_roles WHERE id_rol = ?" +
+                        "AND CURRENT_DATE BETWEEN fecha_inicio AND fecha_fin";
+
+        try (Connection conn = db.getConnection();
+             PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setString(1, rolId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                double costo = rs.getDouble("costo");
+                LocalDate fecha = rs.getDate("fecha_inicio").toLocalDate();
+                return new CostoRol(rolId, costo, fecha);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error al obtener costo por rol", e);
+        }
+        return null;
+    }
+}
