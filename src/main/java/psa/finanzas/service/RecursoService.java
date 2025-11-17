@@ -1,7 +1,7 @@
 package psa.finanzas.service;
 
 import org.springframework.stereotype.Service;
-import java.psa.finanzas.domain.Recurso;
+import psa.finanzas.domain.Recurso;
 
 @Service
 public class RecursoService {
