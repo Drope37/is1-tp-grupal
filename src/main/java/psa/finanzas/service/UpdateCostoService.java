@@ -1,11 +1,12 @@
 package psa.finanzas.service;
 
+import org.springframework.stereotype.Service;
 import psa.finanzas.infrastructure.repository.DBConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-
+@Service
 public class UpdateCostoService {
     private DBConnection dbConnection;
     private static final String QUERY = "UPDATE costo_roles " + "SET costo = ?::money "+ "WHERE id_costo = ? ";

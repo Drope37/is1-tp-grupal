@@ -1,11 +1,13 @@
 package psa.finanzas.service;
 
+import org.springframework.stereotype.Service;
 import psa.finanzas.infrastructure.repository.DBConnection;
 
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.UUID;
 
+@Service
 public class CreateCostoService {
     private DBConnection dbConnection;
     private static final String QUERY = "INSERT INTO costo_roles(id_costo, fecha_inicio, fecha_fin, costo, id_rol) VALUES (?, ?, ?, ?::money, ?)";
