@@ -1,5 +1,6 @@
 package psa.finanzas.infrastructure.client;
 
+import java.util.TimeZone;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.client.RestTemplate;
@@ -17,6 +18,7 @@ import java.util.UUID;
 public class MainClient {
     public static void main(String[] args) {
         SpringApplication.run(MainClient.class, args);
+        TimeZone.setDefault(TimeZone.getTimeZone("America/Argentina/Buenos_Aires"));
         DBConnection db = new DBConnection();
         CreateCostoService service_c = new CreateCostoService(db);
         DeleteCostoService service_d = new DeleteCostoService(db);
