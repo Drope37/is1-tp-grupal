@@ -17,7 +17,7 @@ public class ConsumoAPIService {
     private static final String PROYECTO_ENDPOINT = BASE_URL + "/proyectos-api/1.0.0/m/proyectos";
     private static final String RECURSO_ENDPOINT = BASE_URL + "/recursos-api/1.0.1/m/recursos";
     private static final String ROL_ENDPOINT = BASE_URL + "/roles-api/1.0.0/m/roles";
-    private static final String HORAS_PROYECTO_MES = "/recursos-api/1.0.1/m/recursos";
+    private static final String HORAS_PROYECTO_MES = "https://tpg-squad-5-2025-2c.onrender.com/resources-time-by-project-id-year-and-month/";
 
     private final RestTemplate clienteRest;
 
@@ -41,13 +41,9 @@ public class ConsumoAPIService {
         return Arrays.asList(res);
     }
     
-    /*TODO: cuando se tenga el servicio, reemplazamos el llamado*/
     public List<RecursoHoras> consultarHorasProyectoMes(Proyecto proyecto, String mes){
-    	List<RecursoHoras> recursoHoras = new ArrayList<>();
-    	
-    	recursoHoras.add( new RecursoHoras("ff14a491-e26d-4092-86ea-d76f20c165d1", "1f14a491-e26d-4092-86ea-d76f20c165d1" , 40));
-    	recursoHoras.add( new RecursoHoras("a21147f8-6538-46d8-95ac-9ddf95ff8c29", "6e6ecd47-fa18-490e-b25a-c9101a398b6d" , 60));
-    	
-    	return recursoHoras;
+		String url = HORAS_PROYECTO_MES + proyecto.getId() + '/' + mes;		
+		RecursoHoras[] res = clienteRest.getForObject(url, RecursoHoras[].class);
+        return Arrays.asList(res);
     }
 }

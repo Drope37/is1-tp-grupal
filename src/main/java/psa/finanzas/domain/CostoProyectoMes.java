@@ -25,5 +25,17 @@ public class CostoProyectoMes {
 		return costoTotal;
 	}
 	
+	public void print() {
+		this.proyecto.print();
+		
+		costoMes.forEach(costoMesIn -> {
+			System.out.println("Mes: "   + costoMesIn.getMes());
+			System.out.println("Costo: " + costoMesIn.getCosto());
+		});
+		
+		System.out.println("Costo Total: " + this.costoTotal);
+		System.out.println(" ");
+		System.out.println(" ");
+	}
 	
 }
