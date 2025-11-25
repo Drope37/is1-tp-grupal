@@ -1,64 +1,79 @@
-// Configuración del Backend
 const BASE_URL = "http://localhost:8080/api"; 
-
-// --- DATOS DE RESPALDO (MOCK DATA) ---
-// Se usarán si el backend no responde
-const MOCK_DATA = {
-    proyectos: [
-        { id: "a6e2167f", nombre: "Sistema de Gestión de Inventarios", cliente: "FIUBA", estado: "En Progreso" },
-        { id: "1635b4ca", nombre: "E-commerce App", cliente: "Macro", estado: "Finalizado" },
-        { id: "0d4e3470", nombre: "Gestión de Proyectos Internos", cliente: "PSA Interno", estado: "En Progreso" }
-    ],
-    costos: [
-        { id: 1, rol: "Desarrollador", seniority: "Senior", costo: 65.00, moneda: "USD", desde: "2025-01-01", hasta: "2025-12-31" },
-        { id: 2, rol: "Desarrollador", seniority: "Semi-Senior", costo: 45.00, moneda: "USD", desde: "2025-01-01", hasta: "2025-12-31" },
-        { id: 3, rol: "Analista Funcional", seniority: "Senior", costo: 55.00, moneda: "USD", desde: "2025-03-01", hasta: "2026-03-01" },
-        { id: 4, rol: "Project Manager", seniority: "N/A", costo: 80.00, moneda: "USD", desde: "2025-01-01", hasta: "2025-12-31" }
-    ]
-};
 
 export const ApiService = {
 
-    // 1. Obtener Proyectos
+    // 1. Obtener Proyectos (GET)
     obtenerProyectos: async () => {
         try {
             const response = await fetch(`${BASE_URL}/proyectos`);
-            if (!response.ok) throw new Error("Error servidor");
+            if (!response.ok) {
+                throw new Error(`Error ${response.status}: No se pudieron cargar los proyectos.`);
+            }
             return await response.json();
         } catch (error) {
-            console.warn("Backend no disponible (Proyectos). Usando datos locales.");
-            return MOCK_DATA.proyectos;
+            console.error("Error de red o servidor:", error);
+            throw error; // Re-lanza el error para que la página lo maneje (muestre alerta, etc.)
         }
     },
 
-    // 2. Obtener Costos
+    // 2. Obtener Costos (GET)
     obtenerCostosVigentes: async () => {
         try {
             const response = await fetch(`${BASE_URL}/costos-rol`);
-            if (!response.ok) throw new Error("Error servidor");
+            if (!response.ok) {
+                throw new Error(`Error ${response.status}: No se pudieron cargar los costos.`);
+            }
             return await response.json();
         } catch (error) {
-            console.warn("Backend no disponible (Costos). Usando datos locales.");
-            return MOCK_DATA.costos;
+            console.error("Error de red o servidor:", error);
+            throw error;
         }
     },
 
-    // 3. CREAR NUEVO COSTO
+    // 3. Crear Costo (POST)
     crearCosto: async (nuevoCosto) => {
         try {
             const response = await fetch(`${BASE_URL}/costos-rol`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                },
                 body: JSON.stringify(nuevoCosto)
             });
             
-            if (!response.ok) throw new Error("Error al guardar en BD");
-            return await response.json(); 
+            if (!response.ok) {
+                const errorBody = await response.text(); // Intentamos leer el error del backend
+                throw new Error(`Error ${response.status}: ${errorBody || 'No se pudo guardar el costo.'}`);
+            }
+            
+            // Si el backend devuelve JSON, lo retornamos
+            // Si devuelve vacío (200 OK sin body), retornamos true
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+                return await response.json();
+            } else {
+                return { success: true };
+            }
+
         } catch (error) {
             console.error("Error guardando costo:", error);
-            // En caso de error al guardar, simulamos éxito para la demo
-            console.warn("Backend no disponible. Simulando guardado exitoso.");
-            return { success: true, simulado: true };
+            throw error;
+        }
+    }, 
+
+    // 4. Actualizar Costo (PUT)
+    actualizarCosto: async (id, datos) => {
+        try {
+            const response = await fetch(`${BASE_URL}/costos-rol/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(datos)
+            });
+            if (!response.ok) throw new Error("Error al actualizar");
+            return await response.json();
+        } catch (error) {
+            console.error("Error actualizando:", error);
+            throw error;
         }
     }
 };
