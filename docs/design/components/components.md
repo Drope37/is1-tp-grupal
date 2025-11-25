@@ -20,6 +20,8 @@ graph TB
 
     subgraph "Externo: Sistemas"
         ES1[Módulo Gestión Carga de Horas]
+        ES_Roles[API Roles (Mulesoft)]
+        ES_Proy[API Proyectos (Mulesoft)]
     end
 
     subgraph "Contenedor: API REST"
@@ -39,6 +41,8 @@ graph TB
 
         subgraph "Capa de Clientes API"
             CL1[CargaHorasClient]
+            CL2[RolesClient]
+            CL3[ProyectosClient]
         end
     end
 
@@ -47,15 +51,23 @@ graph TB
     %% Flujo de Configuración de Costos (US-001)
     A1 -- "API Request (CRUD Tarifas)" --> C1
     C1 -- "Usa" --> S1
+    %% Guarda la tarifa en nuestra BD
     S1 -- "Usa" --> R1
-    R1 -- "Lee/Escribe (SQL)" --> D1
+    %% Obtiene la lista de seniorities
+    S1 -- "Usa" --> CL2
+    CL2 -- "API Request (GET Roles)" --> ES_Roles
 
     %% Flujo de Reporte de Costos (US-005, US-006)
     A1 -- "API Request (GET Reporte)" --> C2
     C2 -- "Usa" --> S2
-    S2 -- "Usa" --> R1      %% Para obtener las tarifas de costo
-    S2 -- "Usa" --> CL1     %% Para obtener las horas y seniority
+    %% Obtiene la tarifa
+    S2 -- "Usa" --> R1
+    %% Obtiene las horas
+    S2 -- "Usa" --> CL1
+    %% Obtiene la lista de proyectos (para el filtro)
+    S2 -- "Usa" --> CL3
     CL1 -- "API Request (GET Horas)" --> ES1
+    CL3 -- "API Request (GET Proyectos)" --> ES_Proy
 
     %% Flujo de Exposición de Costos
     ES1 --> "API Request (GET Costos)" --> C2
@@ -74,18 +86,20 @@ graph TB
 ### Capa de Servicios
 | Componente | Responsabilidades | Tecnología |
 |------------|------------------|------------|
-| ConfiguracionCostosService | Contiene la lógica de negocio para validar y gestionar las tarifas de costo. Se asegura de que no haya vigencias duplicadas o solapadas | [Java/Python/etc.] |
-| ReportesService | Orquesta el cálculo de costos. Llama al CargaHorasClient para obtener las horas, llama al ConfiguracionCostosRepository para obtener la tarifa, y realiza el cálculo de (horas * tarifa) para generar el reporte | [Java/Python/etc.] |
+| ConfiguracionCostosService | Orquesta la gestión de tarifas. Usa el RolesClient para obtener la lista de seniorities ("Senior", "Junior", etc.) y el ConfiguracionCostosRepository para guardar las tarifas en la BD | [Java/Python/etc.] |
+| ReportesService | Orquesta el cálculo de reportes de costos. Usa ProyectosClient para obtener la lista de proyectos, CargaHorasClient para obtener las horas, y ConfiguracionCostosRepository para obtener las tarifas | [Java/Python/etc.] |
 
 ### Capa de Repositorios
 | Componente | Responsabilidades | Tecnología |
 |------------|------------------|------------|
-| ConfiguracionCostosRepository | Componente de acceso a datos. Se encarga de guardar y recuperar las entidades de Seniority, CostoPorHora y Vigencia de la Base de Datos | [JPA/Hibernate/etc.] |
+| ConfiguracionCostosRepository | Componente de acceso a nuestra base de datos. Se encarga de guardar y recuperar las entidades de TarifaCostoSeniority y Vigencia | [JPA/Hibernate/etc.] |
 
 ### Capa de Clientes API
 | Componente | Responsabilidades | Tecnología |
 |------------|------------------|------------|
-| CargaHorasClient | Se comunica con la API externa del "Módulo Gestión Carga de Horas" para obtener la cantidad de horas trabajadas y el seniority de un empleado en un proyecto | [JPA/Hibernate/etc.] |
+| CargaHorasClient | Se comunica con la API del "Módulo Gestión Carga de Horas" (Squad 5) para obtener la cantidad de horas trabajadas | [JPA/Hibernate/etc.] |
+| CargaHorasClient | Se comunica con la API Roles (Mulesoft) para obtener la lista de seniorities (experiencia) disponibles en PSA | [JPA/Hibernate/etc.] |
+| CargaHorasClient | Se comunica con la API Proyectos (Mulesoft) para obtener la lista de proyectos (nombre) de PSA | [JPA/Hibernate/etc.] |
 
 ## Interacciones entre Componentes
 
