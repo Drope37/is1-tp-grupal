@@ -22,7 +22,7 @@ WORKDIR /app
 # Copia el JAR compilado de la etapa 'builder' a la etapa final
 # Nota: El nombre del JAR debe ser exacto: [artifactId]-[version].jar
 # Basado en tu pom.xml: finanzas-1.0.0.jar. Si usaste 'costos-rol', ajústalo.
-COPY --from=builder /app/build/libs/finanzas-1.0.0.jar app.jar
+COPY --from=builder /app/build/libs/*-SNAPSHOT.jar app.jar
 
 # El puerto 8080 es el predeterminado de Spring Boot. Render mapea el tráfico aquí.
 EXPOSE 8080
