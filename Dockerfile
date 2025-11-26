@@ -9,6 +9,8 @@ COPY build.gradle .
 COPY settings.gradle .
 COPY src src
 
+RUN chmod +x gradlew
+
 # Compila la aplicación y genera el JAR ejecutable
 # -x test salta los tests. bootJar es la tarea de Spring Boot para crear el ejecutable.
 RUN ./gradlew bootJar -x test 
