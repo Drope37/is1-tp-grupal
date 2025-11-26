@@ -33,7 +33,7 @@ graph TB
         end
     end
     
-    U1 -- "Usa (HTTPS) --> A1
+    U1 -- "Usa (HTTPS)" --> A1
     A1 -- "Realiza llamadas API (HTTPS)" --> A2
     A2 -- "Lee/Escribe" --> D1
 
