@@ -3,13 +3,13 @@ package psa.finanzas.domain;
 public class RecursoHoras {
 	
 	 private String idRecurso;
-	 private String idRol;
-	 private double horas;
+	 private double horasDelMes;
+	 private String rolId;
 
-	 public RecursoHoras(String idRecurso, String idRol, double horas ) {
+	 public RecursoHoras(String idRecurso, double horasDelMes, String rolId ) {
 		 this.idRecurso = idRecurso;
-		 this.idRol = idRol;
-		 this.horas = horas;
+		 this.rolId = rolId;
+		 this.horasDelMes = horasDelMes;
 	 }
 
 	 public String getIdRecurso() {
@@ -17,11 +17,11 @@ public class RecursoHoras {
 	 }
 
 	 public String getIdRol() {
-		 return idRol;
+		 return rolId;
 	 }
 
 	 public double getHoras() {
-		 return horas;
+		 return horasDelMes;
 	 }
 	 
 }

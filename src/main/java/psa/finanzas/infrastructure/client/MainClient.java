@@ -40,7 +40,7 @@ public class MainClient {
             List<Proyecto> proyectos = api.obtenerProyectos();
              /*for(Proyecto proyecto : proyectos){
                  proyecto.print();
-             }*/
+             }
              
              CalculadoraCostoProyecto calculadoraCostoProyecto = new CalculadoraCostoProyecto();
              List<CostoProyectoMes> costoProyectoMes = calculadoraCostoProyecto.calcularCostoProyectos(proyectos);
@@ -48,7 +48,7 @@ public class MainClient {
              costoProyectoMes.forEach(costoProyectoMesIn -> {
             	 costoProyectoMesIn.print();
              });
-
+*/
         }catch (Exception e){
             throw  new RuntimeException(e);
         }

@@ -17,3 +17,7 @@ dependencies {
     implementation 'org.postgresql:postgresql:42.7.8'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
+
+springBoot {
+    mainClass = 'psa.finanzas.Main'
+}

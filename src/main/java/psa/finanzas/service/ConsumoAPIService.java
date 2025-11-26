@@ -42,7 +42,8 @@ public class ConsumoAPIService {
     }
     
     public List<RecursoHoras> consultarHorasProyectoMes(Proyecto proyecto, String mes){
-		String url = HORAS_PROYECTO_MES + proyecto.getId() + '/' + mes;		
+		//String url = HORAS_PROYECTO_MES + proyecto.getId() + '/' + mes;	
+    	String url = "https://tpg-squad-5-2025-2c.onrender.com/resources-time-by-project-id-year-and-month/a6e2167f-67a1-4f60-b9e9-6bae7bc3a15/2023-01-01";
 		RecursoHoras[] res = clienteRest.getForObject(url, RecursoHoras[].class);
         return Arrays.asList(res);
     }
