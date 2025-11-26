@@ -1,21 +1,30 @@
 package psa.finanzas.infrastructure.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 import psa.finanzas.domain.CostoRol;
+import psa.finanzas.domain.CostoDTO;
 import psa.finanzas.service.CostoRolService;
+import psa.finanzas.service.CreateCostoService;
+import psa.finanzas.service.UpdateCostoService;
 
 import java.util.List;
+import java.util.UUID;
+import java.util.Map;
+import java.sql.SQLException;
 
 @RestController
 @RequestMapping("/api/costos-rol")
 public class CostoRolController {
+    
     private final CostoRolService costoRolService;
+    private final CreateCostoService createCostoService;
+    private final UpdateCostoService updateCostoService;
 
-    public CostoRolController(CostoRolService costoRolService) {
-        this.costoRolService = costoRolService;
+    public CostoRolController(CostoRolService s, CreateCostoService c, UpdateCostoService u) {
+        this.costoRolService = s;
+        this.createCostoService = c;
+        this.updateCostoService = u;
     }
 
     @GetMapping
@@ -23,8 +32,32 @@ public class CostoRolController {
         return costoRolService.obtenerCostosVigentes();
     }
 
-    @GetMapping("/{idRol}")
-    public CostoRol obtenerCostoPorRol(@PathVariable String idRol) {
-        return costoRolService.obtenerCostoRol(idRol);
+    @PostMapping
+    public ResponseEntity<?> crearCosto(@RequestBody CostoDTO request) {
+        try {
+            String idNuevo = UUID.randomUUID().toString();
+            String nombreRolCompleto = request.getRolId() + " " + request.getSeniority();
+            createCostoService.crear_costo(idNuevo, request.getFechaInicio(), request.getFechaFin(), request.getCosto(), nombreRolCompleto);
+            return ResponseEntity.ok(Map.of("message", "Costo creado", "id", idNuevo));
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    // --- NUEVO ENDPOINT PARA EDITAR ---
+    @PutMapping("/{id}")
+    public ResponseEntity<?> actualizarCosto(@PathVariable String id, @RequestBody CostoDTO request) {
+    	Double costo = Double.valueOf(request.getCosto());
+        try {
+            updateCostoService.actualizarCosto(
+                id, 
+                costo, 
+                request.getFechaInicio(), 
+                request.getFechaFin()
+            );
+            return ResponseEntity.ok(Map.of("message", "Costo actualizado correctamente"));
+        } catch (SQLException e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "Error BD: " + e.getMessage()));
+        }
     }
 }

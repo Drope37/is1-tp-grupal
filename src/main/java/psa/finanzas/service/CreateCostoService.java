@@ -5,7 +5,6 @@ import psa.finanzas.infrastructure.repository.DBConnection;
 
 import java.sql.*;
 import java.time.LocalDate;
-import java.util.UUID;
 
 @Service
 public class CreateCostoService {
