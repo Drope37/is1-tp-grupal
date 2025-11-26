@@ -47,10 +47,11 @@ public class CostoRolController {
     // --- NUEVO ENDPOINT PARA EDITAR ---
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarCosto(@PathVariable String id, @RequestBody CostoDTO request) {
+    	Double costo = Double.valueOf(request.getCosto());
         try {
             updateCostoService.actualizarCosto(
                 id, 
-                request.getCosto(), 
+                costo, 
                 request.getFechaInicio(), 
                 request.getFechaFin()
             );

@@ -35,7 +35,7 @@ public class MainClient {
             db.create_tables();
             service_c.crear_costo(id,hoy, dentroDeUnMes, "35.00", "Uber");
             //service_d.borrar_costo(id);
-            service_u.actualizarCosto(id,"30.00");
+            service_u.actualizarCosto(id, 30 , LocalDate.parse("2025-01-01") , LocalDate.parse("2025-12-31"));
              
             List<Proyecto> proyectos = api.obtenerProyectos();
              /*for(Proyecto proyecto : proyectos){
