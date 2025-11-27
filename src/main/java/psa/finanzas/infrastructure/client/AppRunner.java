@@ -43,8 +43,8 @@ import java.util.UUID;
             LocalDate hoy = LocalDate.now();
             LocalDate dentroDeUnMes = hoy.plusMonths(1);
 
-            serviceC.crear_costo(id, hoy, dentroDeUnMes, "35.00", "Fabio");
-            serviceU.actualizarCosto(id, "30.00");
+            serviceC.crear_costo(id, hoy, dentroDeUnMes, "35.00", "Hola");
+            serviceU.actualizarCosto(id, 30.0,hoy,dentroDeUnMes);
 
         }
     }

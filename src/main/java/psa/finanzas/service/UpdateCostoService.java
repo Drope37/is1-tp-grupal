@@ -10,7 +10,7 @@ public class UpdateCostoService {
     private DBConnection dbConnection;
     
     // Actualiza costo y fechas donde coincida el ID
-    private static final String QUERY = "UPDATE costo_roles SET costo = ?, fecha_inicio = ?, fecha_fin = ? WHERE id_costo = ?";
+    private static final String QUERY = "UPDATE costo_roles SET costo = ?::money, fecha_inicio = ?, fecha_fin = ? WHERE id_costo = ?";
 
     public UpdateCostoService(DBConnection dbConnection) {
         this.dbConnection = dbConnection;
@@ -19,8 +19,8 @@ public class UpdateCostoService {
     public void actualizarCosto(String id, Double costo, LocalDate inicio, LocalDate fin) throws SQLException {
         try (Connection conn = dbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(QUERY)) {
-            
-            ps.setDouble(1, costo);
+            String costo_bdd = costo.toString();
+            ps.setString(1, costo_bdd);
             ps.setDate(2, Date.valueOf(inicio));
             ps.setDate(3, Date.valueOf(fin));
             ps.setString(4, id); // El WHERE id_costo = ?
