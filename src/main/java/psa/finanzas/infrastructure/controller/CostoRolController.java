@@ -52,7 +52,7 @@ public class CostoRolController {
         try {
             String idNuevo = UUID.randomUUID().toString();
             String nombreRolCompleto = request.getRolId() + " " + request.getSeniority();
-            createCostoService.crear_costo(idNuevo, request.getFechaInicio(), request.getFechaFin(), request.getCosto(), nombreRolCompleto);
+            createCostoService.crear_costo(idNuevo, request.getMes(), request.getAnio(), request.getCosto(), nombreRolCompleto);
             return ResponseEntity.ok(Map.of("message", "Costo creado", "id", idNuevo));
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(Map.of("error", e.getMessage()));
@@ -67,8 +67,8 @@ public class CostoRolController {
             updateCostoService.actualizarCosto(
                 id, 
                 costo, 
-                request.getFechaInicio(), 
-                request.getFechaFin()
+                request.getMes(),
+                request.getAnio()
             );
             return ResponseEntity.ok(Map.of("message", "Costo actualizado correctamente"));
         } catch (SQLException e) {

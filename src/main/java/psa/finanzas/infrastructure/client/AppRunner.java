@@ -40,11 +40,11 @@ import java.util.UUID;
             db.createTables();
 
             String id = UUID.randomUUID().toString();
-            LocalDate hoy = LocalDate.now();
-            LocalDate dentroDeUnMes = hoy.plusMonths(1);
+            int mes = 2; //Febrero
+            int anio = 2005; //2005
 
-            serviceC.crear_costo(id, hoy, dentroDeUnMes, "35.00", "Hola");
-            serviceU.actualizarCosto(id, 30.0,hoy,dentroDeUnMes);
+            serviceC.crear_costo(id, mes, anio, "35.00", "AgusActualizoMes");
+            serviceU.actualizarCosto(id, 21.0,mes,anio);
 
         }
     }

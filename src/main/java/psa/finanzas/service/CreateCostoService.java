@@ -14,9 +14,12 @@ public class CreateCostoService {
         this.dbConnection = dbConnection;
     }
 
-    public void crear_costo(String id, LocalDate desde, LocalDate hasta, String cost, String rol) throws SQLException {
+    public void crear_costo(String id, int mes, int anio, String cost, String rol) throws SQLException {
         Connection conn = null;
         try {
+            LocalDate desde = LocalDate.of(anio, mes, 1);
+            LocalDate hasta = LocalDate.of(anio, mes, LocalDate.of(anio, mes, 1).lengthOfMonth());
+
             conn = dbConnection.getConnection();
             if(!verificar_fechas(conn, desde, hasta, rol)){
                 return;
