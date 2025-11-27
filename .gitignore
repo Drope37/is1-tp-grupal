@@ -3,3 +3,4 @@
 /gradle
 .gradle
 .idea
+/src/frontend/psa-finanzas/node_modules
