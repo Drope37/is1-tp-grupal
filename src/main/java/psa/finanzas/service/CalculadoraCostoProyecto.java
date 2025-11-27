@@ -4,7 +4,8 @@ import java.util.List;
 import java.time.LocalDate;
 
 import org.springframework.web.client.RestTemplate;
-
+import psa.finanzas.service.ConsumoAPIService;
+import psa.finanzas.service.CostoRolService;
 import java.time.format.DateTimeFormatter;
 import psa.finanzas.domain.Proyecto;
 import psa.finanzas.domain.RecursoHoras;
@@ -13,21 +14,22 @@ import psa.finanzas.infrastructure.repository.DBConnection;
 import psa.finanzas.domain.CostoMes;
 import psa.finanzas.domain.CostoProyectoMes;
 import psa.finanzas.domain.CostoRol;
-import psa.finanzas.service.ConsumoAPIService;
-import psa.finanzas.service.CostoRolService;
 import java.time.format.TextStyle;
 import java.util.Locale;
 
 public class CalculadoraCostoProyecto {
-	
+    private DBConnection db;
+	public CalculadoraCostoProyecto(DBConnection connection) {
+        this.db = connection;
+    }
+
 	public List<CostoProyectoMes> calcularCostoProyectos(List<Proyecto> proyectos){
 		
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 		ConsumoAPIService api = new ConsumoAPIService(new RestTemplate());
 		
 		List<CostoProyectoMes> costosProyectoMes = new ArrayList<>();
-		
-		DBConnection db = new DBConnection();
+
 		CostoRolRepository costoRolRepository = new CostoRolRepository(db);
 		CostoRolService costoRolService = new CostoRolService(costoRolRepository);
 		
