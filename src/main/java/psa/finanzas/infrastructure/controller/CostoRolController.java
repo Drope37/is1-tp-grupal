@@ -32,6 +32,21 @@ public class CostoRolController {
         return costoRolService.obtenerCostosVigentes();
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<?> obtenerCostoRolPorId(@PathVariable String id) {
+        try {
+            CostoRol costo = costoRolService.obtenerCostoRol(id);
+
+            if (costo == null) {
+                return ResponseEntity.status(404).body(Map.of("error", "Costo no encontrado"));
+            }
+
+            return ResponseEntity.ok(costo);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", e.getMessage()));
+        }
+    }
+    
     @PostMapping
     public ResponseEntity<?> crearCosto(@RequestBody CostoDTO request) {
         try {
