@@ -17,28 +17,26 @@
 
 ## Entidades del Dominio
 
-# Modelo de Dominio
-
-## SLA
+### SLA
 - **Descripción:** Define los niveles de servicio acordados con el cliente.
 - **Responsabilidades:**  
   - Especificar las condiciones y estándares del servicio.    
 - **Atributos principales:** `codSLA`, `valor`, `prioridad`.
 
-## Cliente
+### Cliente
 - **Descripción:** Solicita proyectos y servicios a PSA.  
 - **Responsabilidades:**   
   - Encargar la creación de proyectos.  
 - **Atributos principales:** `codigoCliente`, `nombre`, `tipo`, `codSLA`.
 
-## Proyecto
+### Proyecto
 - **Descripción:** Actividades y recursos utilizados para cumplir un objetivo solicitado por un cliente.  
 - **Responsabilidades:**  
   - Tener informacion de empleados que trabajan en él.  
   - Generar productos.  
 - **Atributos principales:** `codigoProy`, `nombre`, `idCliente`, `tipo`, `presupuesto`, `fechaInicio`, `fechaFinEstim`.
 
-## ReporteDeProy
+### ReporteDeProy
 - **Descripción:** Documento que contiene información relevante sobre el progreso o resultados del proyecto.  
 - **Responsabilidades:**    
   - Detallar aspectos y resultados del proyecto.  
@@ -46,62 +44,61 @@
   - Indicar de donde vienen los costos.  
 - **Atributos principales:** `codReporte`, `detalles`, `tipo`.
 
-## Costo
+### Costo
 - **Descripción:** Representa un gasto asociado a un proyecto o reporte.  
 - **Responsabilidades:**  
   - Indicar el valor del costo.  
   - Indicar el tipo del costo. 
 - **Atributos principales:** `codigoCosto`, `valor`, `detalles`, `tipo`.
 
-## Producto
+### Producto
 - **Descripción:** Resultado que surge de la ejecución de un proyecto.  
 - **Responsabilidades:**  
   - Generar ganancias 
 - **Atributos principales:** `codigoProd`, `nombre`, `descripcion`, `valor`.
 
-## ReporteRentabilidad
+### ReporteRentabilidad
 - **Descripción:** Informe que mide la rentabilidad de un producto o proyecto.  
 - **Responsabilidades:**   
   - Registrar detalles sobre ingresos y costos de un producto.  
 - **Atributos principales:** `codReporte`, `detalles`.
 
-## Ingreso
+### Ingreso
 - **Descripción:** Representa el dinero que entra a la organización a partir de proyectos o productos.  
 - **Responsabilidades:**  
   - Indicar el valor del ingreso.  
   - Indicar el tipo del ingreso. 
 - **Atributos principales:** `codIngreso`, `valor`, `detalles`, `tipo`.
 
-## Empleado
+### Empleado
 - **Descripción:** Persona que trabaja en proyectos dentro de la organización.  
 - **Responsabilidades:**  
   - Participar en proyectos.  
   - Registrar horas trabajadas.   
 - **Atributos principales:** `codigoEmpleado`, `nombre`, `rol`, `pagoXHora`, `horasTrabajadas`, `seniority`.
 
-## Seniority
+### Seniority
 - **Descripción:** Define el nivel de experiencia y categoría laboral de un empleado.  
 - **Responsabilidades:**  
   - Determinar la paga horaria de los empleados.  
   - Clasificar al personal según su experiencia.  
 - **Atributos principales:** `nombre`, `pagaHoraria`.
 
-
 ## Relaciones entre Entidades
 
 | Entidad Origen | Relación | Entidad Destino | Descripción |
 |----------------|----------|-----------------|-------------|
-| Cliente| cero o muchos a un |SLA | los clientes tienen un SLA |
-| Cliente | uno a muchos | Proyecto| los clientes encargan proyectos |
-| Proyecto| uno a muchos | ReporteDeProyecto | de un proyecto se realizan varios informes del mismo |
-| Proyecto | muchos a muchos | Empleado| muchos empleados trabajan en proyectos |
-| ReporteDePoryecto | uno a muchos | Costo | el reporte detalla los costos y de donde vienen |
-| Producto| uno a muchos | Costo | de un producto surgen varios costos |
-| Producto | uno a muhcos | ReporteRentabilidad | cada cierto período de tiempo a un producto se le hace el reporte de rentabilidad|
-| Producto | uno a muchos | Ingreso | un producto tiene varios ingresos |
-| Empleado | muchos a uno |Seniority| cada empleado tiene un seniority |
-| Producto | uno a muchos | Proyecto | de un producto surgen muchos proyectos |
-| Proyecto| uno a uno | Ingreso | Un proyecto tiene como ingreso la cantidad que paga el cliente por la realización del mismo |
+| Cliente | Cero o muchos a un | SLA | Los clientes tienen un SLA |
+| Cliente | Uno a muchos | Proyecto | Los clientes encargan proyectos |
+| Proyecto| Uno a muchos | ReporteDeProyecto | De un proyecto se realizan varios informes del mismo |
+| Proyecto | Muchos a muchos | Empleado | Muchos empleados trabajan en proyectos |
+| ReporteDePoryecto | Uno a muchos | Costo | El reporte detalla los costos y de donde vienen |
+| Producto | Uno a muchos | Costo | De un producto surgen varios costos |
+| Producto | Uno a muchos | ReporteRentabilidad | Cada cierto período de tiempo a un producto se le hace el reporte de rentabilidad |
+| Producto | Uno a muchos | Ingreso | Un producto tiene varios ingresos |
+| Empleado | Muchos a uno | Seniority | Cada empleado tiene un seniority |
+| Producto | Uno a muchos | Proyecto | De un producto surgen muchos proyectos |
+| Proyecto | Uno a uno | Ingreso | Un proyecto tiene como ingreso la cantidad que paga el cliente por la realización del mismo |
 
 ## Diccionario de Datos
 
