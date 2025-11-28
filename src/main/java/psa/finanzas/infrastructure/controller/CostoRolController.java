@@ -33,6 +33,24 @@ public class CostoRolController {
     }
 
     @GetMapping("/{id}")
+    public ResponseEntity<?> obtenerCostosRolPorId(@PathVariable String id) {
+        try {
+            List<CostoRol> costos = costoRolService.obtenerCostosPorRol(id);
+
+            if (costos == null || costos.isEmpty()) {
+                return ResponseEntity.status(404)
+                        .body(Map.of("error", "No se encontraron costos para el rol " + id));
+            }
+
+            return ResponseEntity.ok(costos);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError()
+                    .body(Map.of("error", e.getMessage()));
+        }
+    }
+    
+    /*
+    @GetMapping("/{id}")
     public ResponseEntity<?> obtenerCostoRolPorId(@PathVariable String id) {
         try {
             CostoRol costo = costoRolService.obtenerCostoRol(id);
@@ -45,7 +63,7 @@ public class CostoRolController {
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(Map.of("error", e.getMessage()));
         }
-    }
+    }*/
     
     @PostMapping
     public ResponseEntity<?> crearCosto(@RequestBody CostoDTO request) {
