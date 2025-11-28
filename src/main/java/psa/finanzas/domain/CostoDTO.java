@@ -7,12 +7,8 @@ public class CostoDTO {
     private String rolId;
     private String seniority;
     private String costo;
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    private LocalDate fechaInicio;
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    private LocalDate fechaFin;
+    private int mes;
+    private int anio;
 
     // Constructor vacío necesario para Spring
     public CostoDTO() {}
@@ -27,9 +23,9 @@ public class CostoDTO {
     public String getCosto() { return costo; }
     public void setCosto(String costo) { this.costo = costo; }
 
-    public LocalDate getFechaInicio() { return fechaInicio; }
-    public void setFechaInicio(LocalDate fechaInicio) { this.fechaInicio = fechaInicio; }
+    public int getMes() { return mes; }
+    public void setMes(int mes) { this.mes = mes; }
 
-    public LocalDate getFechaFin() { return fechaFin; }
-    public void setFechaFin(LocalDate fechaFin) { this.fechaFin = fechaFin; }
+    public int getAnio() { return this.anio; }
+    public void setAnio(int anio) { this.anio = anio; }
 }
