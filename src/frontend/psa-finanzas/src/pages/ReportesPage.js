@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, Filter, Download, Calendar } from 'lucide-react';
+import { ArrowLeft, Search, Calendar, RefreshCw } from 'lucide-react';
 import { ApiService } from '../services/api';
 
 const ReportesPage = () => {
@@ -8,44 +8,41 @@ const ReportesPage = () => {
     const [proyectos, setProyectos] = useState([]);
     const [loading, setLoading] = useState(true);
     const [busqueda, setBusqueda] = useState('');
-    const [anio, setAnio] = useState(2025);
+    const [anio, setAnio] = useState(2025); 
 
-    // Simulación de datos mensuales
-    const generarCostosMensuales = (proyectoId) => {
-        const costos = [];
-        let total = 0;
-        for (let i = 0; i < 12; i++) {
-            const costo = Math.random() > 0.2 ? Math.floor(Math.random() * 4000) + 1000 : 0;
-            costos.push(costo);
-            total += costo;
+    const cargarDatos = async () => {
+        setLoading(true);
+        try {
+            // Llamada al endpoint que usa la Calculadora
+            const dataReporte = await ApiService.obtenerReporteMensual();
+            
+            const proyectosProcesados = dataReporte.map(item => {
+                // Convertimos la lista de objetos a un array simple de 12 posiciones
+                const arrayCostosMensuales = item.costoMes.map(cm => cm.costo);
+
+                return {
+                    id: item.proyecto.id,
+                    nombre: item.proyecto.nombre,
+                    costosMensuales: arrayCostosMensuales,
+                    costoTotal: item.costoTotal
+                };
+            });
+            
+            setProyectos(proyectosProcesados);
+        } catch (error) {
+            console.error("Error cargando reporte", error);
+            alert("No se pudo establecer conexión con el servidor de reportes");
+        } finally {
+            setLoading(false);
         }
-        return { mensual: costos, total };
     };
 
     useEffect(() => {
-        const cargarDatos = async () => {
-            setLoading(true);
-            try {
-                const dataProyectos = await ApiService.obtenerProyectos();
-                
-                const proyectosConCostos = dataProyectos.map(p => {
-                    const finanzas = generarCostosMensuales(p.id);
-                    return { ...p, costosMensuales: finanzas.mensual, costoTotal: finanzas.total };
-                });
-                
-                setProyectos(proyectosConCostos);
-            } catch (error) {
-                console.error("Error cargando reporte", error);
-            } finally {
-                setLoading(false);
-            }
-        };
         cargarDatos();
     }, [anio]);
 
     const proyectosFiltrados = proyectos.filter(p => 
-        p.nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
-        (p.cliente && p.cliente.toLowerCase().includes(busqueda.toLowerCase()))
+        p.nombre.toLowerCase().includes(busqueda.toLowerCase())
     );
 
     const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
@@ -103,8 +100,14 @@ const ReportesPage = () => {
                                 <option value="2024">Año 2024</option>
                             </select>
                         </div>
-                        <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 shadow-sm">
-                            <Download className="h-4 w-4" /> Exportar
+                        
+                        {/* Botón Recalcular */}
+                        <button 
+                            onClick={cargarDatos}
+                            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 shadow-sm transition-colors"
+                            title="Recalcular costos en tiempo real"
+                        >
+                            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> Actualizar Datos
                         </button>
                     </div>
                 </div>
@@ -133,26 +136,23 @@ const ReportesPage = () => {
                                     <tbody className="bg-white divide-y divide-gray-200">
                                         {loading ? (
                                             <tr>
-                                                <td colSpan="14" className="px-6 py-10 text-center text-gray-500">
-                                                    Cargando datos financieros...
+                                                <td colSpan="14" className="px-6 py-20 text-center text-gray-500">
+                                                    <div className="flex flex-col items-center justify-center">
+                                                        <RefreshCw className="h-8 w-8 animate-spin text-blue-500 mb-2"/>
+                                                        <p className="font-medium">Procesando imputaciones y generando reporte financiero...</p>
+                                                        <p className="text-xs mt-1 text-gray-400">Sincronizando datos de proyectos</p>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         ) : (
                                             proyectosFiltrados.length > 0 ? (
                                                 proyectosFiltrados.map((proyecto) => (
                                                     <tr key={proyecto.id} className="hover:bg-blue-50 transition-colors group">
+                                                        {/* Columna Proyecto */}
                                                         <td className="sticky left-0 z-10 bg-white px-6 py-4 border-r border-gray-200 group-hover:bg-blue-50">
-                                                            <div className="flex flex-col">
-                                                                <div className="flex items-center gap-2">
-                                                                    <span className="text-sm font-bold text-gray-900 whitespace-normal break-words max-w-[200px]">
-                                                                        {proyecto.nombre}
-                                                                    </span>
-                                                                </div>
-                                                                {/* Muestra el cliente solo si existe, si no, no muestra nada */}
-                                                                {proyecto.cliente && (
-                                                                    <span className="text-xs text-gray-500">{proyecto.cliente}</span>
-                                                                )}
-                                                            </div>
+                                                            <span className="text-sm font-bold text-gray-900 block truncate" title={proyecto.nombre}>
+                                                                {proyecto.nombre}
+                                                            </span>
                                                         </td>
                                                         
                                                         {proyecto.costosMensuales.map((costo, idx) => (

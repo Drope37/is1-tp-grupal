@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom'; 
 import { Plus, Edit2, Loader, ArrowLeft } from 'lucide-react';
 import { ApiService } from '../services/api';

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
   Receipt,       
@@ -85,8 +85,8 @@ const Dashboard = () => {
 
             {/* 2. Botón: Ingresos */}
             <div 
-              onClick={() => alert("Funcionalidad 'Ingresos' no forma parte del MVP.")}
-              className="group cursor-pointer block p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              onClick={() => alert("Esta funcionalidad no se encuentra disponible")}
+              className="group cursor-pointer block p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 opacity-75"
             >
               <div className="flex flex-col items-center text-center">
                 <div className="flex items-center justify-center h-24 w-24 rounded-full bg-green-100 group-hover:bg-green-200 transition-colors duration-300">
@@ -103,8 +103,8 @@ const Dashboard = () => {
 
             {/* 3. Botón: Costos Operativos */}
             <div 
-              onClick={() => alert("Funcionalidad 'Egresos' no forma parte del MVP.")}
-              className="group cursor-pointer block p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              onClick={() => alert("Esta funcionalidad no se encuentra disponible")}
+              className="group cursor-pointer block p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 opacity-75"
             >
               <div className="flex flex-col items-center text-center">
                 <div className="flex items-center justify-center h-24 w-24 rounded-full bg-red-100 group-hover:bg-red-200 transition-colors duration-300">
@@ -139,8 +139,8 @@ const Dashboard = () => {
 
             {/* 5. Botón: Facturación */}
             <div 
-              onClick={() => alert("Funcionalidad 'Facturación' no forma parte del MVP.")}
-              className="group cursor-pointer block p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 opacity-80"
+              onClick={() => alert("Esta funcionalidad no se encuentra disponible")}
+              className="group cursor-pointer block p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 opacity-75"
             >
               <div className="flex flex-col items-center text-center">
                 <div className="flex items-center justify-center h-24 w-24 rounded-full bg-orange-100 group-hover:bg-orange-200 transition-colors duration-300">
