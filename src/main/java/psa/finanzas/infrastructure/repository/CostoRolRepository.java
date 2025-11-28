@@ -51,7 +51,6 @@ public class CostoRolRepository {
 
             while (rs.next()) {
                 String id = rs.getString("id_costo");
-                String rolId = rs.getString("id_rol");
                 String costo_bd = rs.getString("costo");
                 String limpio = costo_bd.replace("$", "").trim();
                 Double costo = Double.parseDouble(limpio);
