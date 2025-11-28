@@ -47,6 +47,7 @@ public class CostoRolRepository {
 
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(query);
+        	 ps.setString(1, rolId);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
