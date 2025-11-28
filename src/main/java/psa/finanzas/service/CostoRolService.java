@@ -22,7 +22,7 @@ public class CostoRolService {
         return costoRolRepository.obtenerCostoPorRol(rolId);
     }
 
-    public CosList<CostoRol> obtenerCostosPorRol(String rolId) {
+    public List<CostoRol> obtenerCostosPorRol(String rolId) {
         return costoRolRepository.obtenerCostosPorRol(rolId);
     }
 }
