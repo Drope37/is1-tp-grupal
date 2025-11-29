@@ -1,6 +1,6 @@
-/data
-/build
-/gradle
-.gradle
-.idea
+data/
+build/
+gradle/
+.gradle/
+.idea/
 node_modules
