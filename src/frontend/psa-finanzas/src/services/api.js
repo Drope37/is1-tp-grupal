@@ -75,5 +75,19 @@ export const ApiService = {
             console.error("Error actualizando:", error);
             throw error;
         }
+    },
+
+    // 5. Reporte Calculado (GET)
+    obtenerReporteMensual: async () => {
+        try {
+            const response = await fetch(`${BASE_URL}/reportes/mensual`);
+            if (!response.ok) {
+                throw new Error(`Error ${response.status}: No se pudo generar el reporte`);
+            }
+            return await response.json();
+        } catch (error) {
+            console.error("Error obteniendo reporte:", error);
+            throw error;
+        }
     }
 };

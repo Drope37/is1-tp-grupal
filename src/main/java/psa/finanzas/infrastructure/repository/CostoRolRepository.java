@@ -18,7 +18,7 @@ public class CostoRolRepository {
     public List<CostoRol> obtenerCostosVigentes() {
         List<CostoRol> res = new ArrayList<>();
         String query = "SELECT id_costo, id_rol, costo, fecha_inicio " +
-                "FROM costo_roles WHERE CURRENT_DATE BETWEEN fecha_inicio AND fecha_fin";
+                "FROM costo_roles ORDER BY fecha_inicio DESC";
 
         try (Connection conn = db.getConnection();
              PreparedStatement ps = conn.prepareStatement(query);
@@ -28,7 +28,7 @@ public class CostoRolRepository {
                 String id = rs.getString("id_costo");
                 String rolId = rs.getString("id_rol");
                 String costo_bd = rs.getString("costo");
-                String limpio = costo_bd.replace("$", "").trim();
+                String limpio = costo_bd.replace("$", "").replace(",", "").trim();
                 Double costo = Double.parseDouble(limpio);
                 LocalDate fecha = rs.getDate("fecha_inicio").toLocalDate();
 
@@ -82,7 +82,9 @@ public class CostoRolRepository {
 
             if (rs.next()) {
                 String id = rs.getString("id_costo");
-                double costo = rs.getDouble("costo");
+                String costo_bd = rs.getString("costo");
+                String limpio = costo_bd.replace("$", "").replace(",", "").trim();
+                double costo = Double.parseDouble(limpio);
                 LocalDate fecha = rs.getDate("fecha_inicio").toLocalDate();
                 return new CostoRol(id, rolId, costo, fecha);
             }

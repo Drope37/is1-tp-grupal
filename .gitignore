@@ -1,7 +1,6 @@
-src/frontend
 /data
 /build
 /gradle
 .gradle
 .idea
-/src/frontend/psa-finanzas/node_modules
+node_modules
