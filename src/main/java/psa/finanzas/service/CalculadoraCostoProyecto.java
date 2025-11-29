@@ -19,6 +19,7 @@ import java.util.Locale;
 
 public class CalculadoraCostoProyecto {
     private DBConnection db;
+
 	public CalculadoraCostoProyecto(DBConnection connection) {
         this.db = connection;
     }
@@ -55,7 +56,12 @@ public class CalculadoraCostoProyecto {
 			    //calculo de valor de horas de rol x valor de la hora
 			    for (RecursoHoras recursoHoras : recursosHoras) {
 			    	CostoRol costoRol = costoRolService.obtenerCostoRol(recursoHoras.getIdRol());
-			    	valorCostoMes += costoRol.getCosto() * recursoHoras.getHoras();
+
+					if (costoRol != null) {
+						valorCostoMes += costoRol.getCosto() * recursoHoras.getHoras();
+					}
+					// Si no hay costo cargado para este rol, asumimos 0 y seguimos
+					System.out.println("Alerta: No hay costo configurado para el rol " + recursoHoras.getIdRol());
 			    }
 			    
 			    //guardo los costos para un mes
