@@ -19,11 +19,11 @@
 | Nombre | Rol | Asistencia |
 |--------|-----|------------|
 | Fernando Soluzzia | Gerente de Operaciones (PSA) | ✅ Presente |
-| Esteban Davila | Squad | ✅ Presente |
-| Agustín Dubovitsky | Squad | ✅ Presente |
-| Cristian Ledesma | Squad | ✅ Presente |
-| Pedro Miguel | Squad | ✅ Presente |
-| Matías Ponce | Squad | ✅ Presente |
+| Esteban Davila | Desarrollador | ✅ Presente |
+| Agustín Dubovitsky | Desarrollador | ✅ Presente |
+| Cristian Ledesma | Desarrollador | ✅ Presente |
+| Pedro Miguel | Desarrollador | ✅ Presente |
+| Matías Ponce | Desarrollador | ✅ Presente |
 
 ## Resumen Ejecutivo
 
@@ -106,8 +106,8 @@ Se identificó la necesidad de contar con un **sistema unificado de gestión de 
 
 ### Detalles Adicionales
 - Se mencionó que habrá reuniones complementarias con:
-  - **Maximiliano Dant**, líder de proyectos.
-  - **Guanti**, gerente de soporte.
+  - **Maximiliano Gandt**, líder de proyectos.
+  - **Augusto Aguanti**, gerente de soporte.
 
 ## Próximos Pasos
 
