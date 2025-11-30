@@ -10,6 +10,7 @@ import psa.finanzas.domain.RecursoHoras;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Optional;
 
 @Service
 public class ConsumoAPIService {
@@ -18,7 +19,7 @@ public class ConsumoAPIService {
     private static final String RECURSO_ENDPOINT = BASE_URL + "/recursos-api/1.0.1/m/recursos";
     private static final String ROL_ENDPOINT = BASE_URL + "/roles-api/1.0.0/m/roles";
     private static final String HORAS_PROYECTO_MES = "https://tpg-squad-5-2025-2c.onrender.com/resources-time-by-project-id-year-and-month/";
-
+    private static final String ROL_INEX_CREATE = "Se intentó agregar un costo asignado a un rol que no existe";
     private final RestTemplate clienteRest;
 
     @Autowired
@@ -40,11 +41,20 @@ public class ConsumoAPIService {
         Rol[] res = clienteRest.getForObject(ROL_ENDPOINT, Rol[].class);
         return Arrays.asList(res);
     }
-    
+
+    public String obtenerIdRol(String nombre, String experiencia) {
+       List<Rol> roles = obtenerRoles();
+       Optional<Rol> rol = roles.stream().filter(r -> r.getNombre().equals(nombre)
+               && r.getExperiencia().equals(experiencia)).findFirst();
+       if (rol.isEmpty()){
+           throw new IllegalArgumentException(ROL_INEX_CREATE);
+       }
+       return rol.get().getId();
+    }
+
     public List<RecursoHoras> consultarHorasProyectoMes(Proyecto proyecto, String mes){
-		//String url = HORAS_PROYECTO_MES + proyecto.getId() + '/' + mes;	
-    	String url = "https://tpg-squad-5-2025-2c.onrender.com/resources-time-by-project-id-year-and-month/a6e2167f-67a1-4f60-b9e9-6bae7bc3a15/2023-01-01";
-		RecursoHoras[] res = clienteRest.getForObject(url, RecursoHoras[].class);
+		String url = HORAS_PROYECTO_MES + proyecto.getId() + '/' + mes;	
+    	RecursoHoras[] res = clienteRest.getForObject(url, RecursoHoras[].class);
         return Arrays.asList(res);
     }
 }

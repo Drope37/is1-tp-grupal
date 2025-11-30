@@ -17,132 +17,68 @@
 
 ## Entidades del Dominio
 
-### SLA
-- **Descripción:** Define los niveles de servicio acordados con el cliente.
-- **Responsabilidades:**  
-  - Especificar las condiciones y estándares del servicio.    
-- **Atributos principales:** `codSLA`, `valor`, `prioridad`.
-
-### Cliente
-- **Descripción:** Solicita proyectos y servicios a PSA.  
-- **Responsabilidades:**   
-  - Encargar la creación de proyectos.  
-- **Atributos principales:** `codigoCliente`, `nombre`, `tipo`, `codSLA`.
-
 ### Proyecto
 - **Descripción:** Actividades y recursos utilizados para cumplir un objetivo solicitado por un cliente.  
 - **Responsabilidades:**  
-  - Tener informacion de empleados que trabajan en él.  
+  - Tener informacion de recursos que trabajan en él.  
   - Generar productos.  
-- **Atributos principales:** `codigoProy`, `nombre`, `idCliente`, `tipo`, `presupuesto`, `fechaInicio`, `fechaFinEstim`.
+- **Atributos principales:** `codigoProy`, `nombre`, `descripcion`.
 
-### ReporteDeProy
-- **Descripción:** Documento que contiene información relevante sobre el progreso o resultados del proyecto.  
-- **Responsabilidades:**    
-  - Detallar aspectos y resultados del proyecto.  
-  - Contener costos asociados.  
-  - Indicar de donde vienen los costos.  
-- **Atributos principales:** `codReporte`, `detalles`, `tipo`.
-
-### Costo
-- **Descripción:** Representa un gasto asociado a un proyecto o reporte.  
+### CostoRol
+- **Descripción:** Representa los costos asociados a un proyecto.  
 - **Responsabilidades:**  
   - Indicar el valor del costo.  
-  - Indicar el tipo del costo. 
-- **Atributos principales:** `codigoCosto`, `valor`, `detalles`, `tipo`.
+- **Atributos principales:** `codigoCosto`, `costo`, `fecha`.
 
-### Producto
-- **Descripción:** Resultado que surge de la ejecución de un proyecto.  
+### Rol
+- **Descripción:** Representa la función que tiene un recurso en el proyecto
 - **Responsabilidades:**  
-  - Generar ganancias 
-- **Atributos principales:** `codigoProd`, `nombre`, `descripcion`, `valor`.
+  - Indicar la función que cumple un recurso en el proyecto
+- **Atributos principales:** `codigoRol`, `nombre`, `experiencia`.
 
-### ReporteRentabilidad
-- **Descripción:** Informe que mide la rentabilidad de un producto o proyecto.  
-- **Responsabilidades:**   
-  - Registrar detalles sobre ingresos y costos de un producto.  
-- **Atributos principales:** `codReporte`, `detalles`.
-
-### Ingreso
-- **Descripción:** Representa el dinero que entra a la organización a partir de proyectos o productos.  
-- **Responsabilidades:**  
-  - Indicar el valor del ingreso.  
-  - Indicar el tipo del ingreso. 
-- **Atributos principales:** `codIngreso`, `valor`, `detalles`, `tipo`.
-
-### Empleado
+### Recurso
 - **Descripción:** Persona que trabaja en proyectos dentro de la organización.  
 - **Responsabilidades:**  
   - Participar en proyectos.  
   - Registrar horas trabajadas.   
-- **Atributos principales:** `codigoEmpleado`, `nombre`, `rol`, `pagoXHora`, `horasTrabajadas`, `seniority`.
+- **Atributos principales:** `codigoRecurso`, `nombre`, `apellido`, `dni`.
 
-### Seniority
-- **Descripción:** Define el nivel de experiencia y categoría laboral de un empleado.  
+### RecursoHoras
+- **Descripción:** Horas empleadas por un recurso en un período  
 - **Responsabilidades:**  
-  - Determinar la paga horaria de los empleados.  
-  - Clasificar al personal según su experiencia.  
-- **Atributos principales:** `nombre`, `pagaHoraria`.
+  - Determinar las horas de recurso en un período   
+- **Atributos principales:** `codigoRecursoHora`, `horas`.
+
 
 ## Relaciones entre Entidades
 
 | Entidad Origen | Relación | Entidad Destino | Descripción |
 |----------------|----------|-----------------|-------------|
-| Cliente | Cero o muchos a un | SLA | Los clientes tienen un SLA |
-| Cliente | Uno a muchos | Proyecto | Los clientes encargan proyectos |
-| Proyecto| Uno a muchos | ReporteDeProyecto | De un proyecto se realizan varios informes del mismo |
-| Proyecto | Muchos a muchos | Empleado | Muchos empleados trabajan en proyectos |
-| ReporteDePoryecto | Uno a muchos | Costo | El reporte detalla los costos y de donde vienen |
-| Producto | Uno a muchos | Costo | De un producto surgen varios costos |
-| Producto | Uno a muchos | ReporteRentabilidad | Cada cierto período de tiempo a un producto se le hace el reporte de rentabilidad |
-| Producto | Uno a muchos | Ingreso | Un producto tiene varios ingresos |
-| Empleado | Muchos a uno | Seniority | Cada empleado tiene un seniority |
-| Producto | Uno a muchos | Proyecto | De un producto surgen muchos proyectos |
-| Proyecto | Uno a uno | Ingreso | Un proyecto tiene como ingreso la cantidad que paga el cliente por la realización del mismo |
+| Proyecto| Uno a muchos | CostoRol | De un proyecto surgen muchos costos |
+| Proyecto | Muchos a muchos | Recurso | Muchos recursos trabajan en proyectos |
+| CostoRol| Uno a Uno | Rol | El costo esta asociado a un rol |
+| Recurso | Muchos a Uno | Rol | Un recurso tiene un rol asignado |
+| Recurso | Uno a muchos | RecursoHoras | Cada recurso genera varios consumos de horas |
 
 ## Diccionario de Datos
 
 | Entidad | Atributo | Descripción | Tipo Primitivo |
 |----------|-----------|-------------|----------------|
-| SLA | codSLA | Identificador único del acuerdo de nivel de servicio. | Integer |
-| SLA | valor | Valor asociado al nivel de servicio. | double |
-| SLA | prioridad | Nivel de prioridad o criticidad del servicio. | String |
-| Cliente | codigoCliente | Identificador único del cliente. | Integer |
-| Cliente | nombre | Nombre del cliente. | String |
-| Cliente | tipo | Tipo o categoría del cliente. | String |
-| Cliente | codSLA | Identificador del SLA asociado. | Integer |
-| Proyecto | codigoProy | Identificador único del proyecto. | Integer |
-| Proyecto | nombre | Nombre del proyecto. | String |
-| Proyecto | idCliente | Identificador del cliente que encargó el proyecto. | Integer |
-| Proyecto | tipo | Tipo o categoría del proyecto. | String |
-| Proyecto | presupuesto | Presupuesto asignado al proyecto. | double |
-| Proyecto | fechaInicio | Fecha de inicio del proyecto. | Date |
-| Proyecto | fechaFinEstim | Fecha estimada de finalización. | Date |
-| ReporteDeProy | codReporte | Identificador único del reporte del proyecto. | Integer |
-| ReporteDeProy | detalles | Detalles o comentarios del reporte. | String |
-| ReporteDeProy | tipo | Tipo de reporte. | String |
-| Costo | codigoCosto | Identificador único del costo. | Integer |
-| Costo | valor | Monto del costo. | double |
-| Costo | detalles | Descripción o detalle del gasto. | String |
-| Costo | tipo | Tipo de costo (material, mano de obra, etc.). | String |
-| Producto | codigoProd | Identificador único del producto. | Integer |
-| Producto | nombre | Nombre del producto generado. | String |
-| Producto | descripcion | Descripción general del producto. | String |
-| Producto | valor | Valor económico del producto. | double |
-| ReporteRentabilidad | codReporte | Identificador único del reporte de rentabilidad. | Integer |
-| ReporteRentabilidad | detalles | Detalles o análisis de la rentabilidad. | String |
-| Ingreso | codIngreso | Identificador único del ingreso. | Integer |
-| Ingreso | valor | Monto del ingreso generado. | double |
-| Ingreso | detalles | Descripción o fuente del ingreso. | String |
-| Ingreso | tipo | Tipo de ingreso (venta, servicio, etc.). | String |
-| Empleado | codigoEmpleado | Identificador único del empleado. | Integer |
-| Empleado | nombre | Nombre del empleado. | String |
-| Empleado | rol | Rol o cargo dentro del proyecto. | String |
-| Empleado | pagoXHora | Monto que recibe por hora trabajada. | double |
-| Empleado | horasTrabajadas | Cantidad de horas trabajadas en el proyecto. | Integer |
-| Seniority | nombre | Nombre o nivel del seniority (Junior, Semi, Senior). | String |
-| Seniority | pagaHoraria | Monto base por hora correspondiente al nivel. | double |
-
+| Proyecto | codigoProy | Identificador único del proyecto | String |
+| Proyecto | nombre | Nombre del proyecto | String |
+| Proyecto | descripcion | descripción del proyecto | String |
+| Rol | codigoRol | Identificador único del rol | String |
+| Rol | nombre | Nombre del rol | String |
+| Rol | experiencia | Niveo de experiencia del rol (senior, junior, ect)  | String 
+| CostoRol | codigoCostoRol | Identificador único del costo de un rol | String 
+| CostoRol | costo | Monto del costo | double 
+| CostoRol | fecha | Fecha de registro del costo | Date 
+| Recurso | codigoRecurso | Identificador único del recurso | String 
+| Recurso | nombre | Nombre del recurso | String 
+| Recurso | apellido | Apellido del recurso| String 
+| Recurso | dni | DNI del recurso | double 
+| RecursoHoras | codigoRecursoHoras | Identificador único del recursoHora | String 
+| RecursoHoras | horas | horas trabajadas por un recurso en un período | String |
 
 ## Notas Adicionales
 

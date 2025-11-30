@@ -7,7 +7,7 @@
 | **Módulo** | Finanzas |
 | **Squad** | Squad 1 |
 | **Fecha de creación** | 12/11/2025 |
-| **Última actualización** | 12/11/2025 |
+| **Última actualización** | 29/11/2025 |
 
 ## Diagrama de Contenedores (C4 Nivel 2)
 
@@ -15,31 +15,34 @@
 graph TB
     subgraph "External Users"
         U1[Gerente de Finanzas]
+        U2[Desarrollador]
     end
     
     subgraph "External Systems"
-        ES1[Módulo Gestión Carga de Horas]
-        ES2[Sistema ERP]
+        ES1[API Externa PSA (Mulesoft)]
+        ES2[API Gestión Horas (Squad 5)]
     end
     
     subgraph "Módulo Finanzas"
         subgraph "Contenedores de Aplicación"
-            A1[Aplicación Web]
-            A2[API REST]
+            W1[Single Page Application (React)]
+            A1[API Application (Spring Boot)]
         end
         
         subgraph "Contenedores de Datos"
-            D1[(Base de Datos)]
+            D1[(Base de Datos PostgreSQL)]
         end
     end
     
-    U1 -- "Usa (HTTPS)" --> A1
-    A1 -- "Realiza llamadas API (HTTPS)" --> A2
-    A2 -- "Lee/Escribe" --> D1
+    U1 -- "Visualiza reportes y configura costos (HTTPS)" --> W1
+    U2 -- "Carga horas (HTTPS)" --> W1
 
-    A2 -- "Consulta horas y seniority (API/HTTPS)" --> ES1
-    A2 -- "Envía hitos de facturación (API/HTTPS)" --> ES2
-    ES1 -- "Consulta costos mensuales (API/HTTPS)" --> A2
+    w1 -- "Realiza llamadas API (JSON/HTTPS)" --> A1
+
+    A1 -- "Lectura/Escritura de tarifas (JDBC)" --> D1
+
+    A1 -- "Obtiene Proyectos y Recursos (HTTPS)" --> ES1
+    A1 -- "Obtiene Horas Cargadas (HTTPS)" --> ES2
 ```
 
 *Diagrama de contenedores del módulo Finanzas mostrando la arquitectura de contenedores*
@@ -50,25 +53,23 @@ graph TB
 
 | Contenedor | Tecnología | Responsabilidades |
 |-------------|------------|------------------|
-| Aplicación Web | [React / Angular / Vue] | Provee la interfaz gráfica al Gerente de Finanzas para configurar tarifas y consultar reportes |
-| API REST | [Spring Boot / Node.js] | Implementa la lógica de negocio, calcula costos, se comunica con la BD y sirve como punto de entrada para el frontend y otros módulos |
+| Single Page Application | React, TailwindCSS | Proveer la interfaz gráfica para la gestión de costos, visualización de reportes y navegación entre módulos |
+| API Application | Java 17, Spring Boot | Exponer endpoints REST, ejecutar la lógica de negocio (cálculo de costos mensuales), orquestar llamadas a APIs externas y gestionar la persistencia de tarifas |
 
 ### Contenedores de Datos
 
 | Contenedor | Tecnología | Responsabilidades |
 |-------------|------------|------------------|
-| Base de Datos | [PostgreSQL / MySQL] | Almacena persistentemente las tarifas por seniority, vigencias, costos operativos, ingresos y reportes generados |
+| Base de Datos Finanzas | PostgreSQL | Almacenar la configuración de costos por rol/seniority y sus vigencias |
 
 ## Interacciones entre Contenedores
 
 | Origen | Destino | Protocolo | Descripción |
 |--------|---------|-----------|-------------|
-| Gerente de Finanzas | Aplicación Web | HTTPS | El usuario accede a la interfaz |
-| Aplicación Web | API REST | HTTPS/JSON | La aplicación web consume los datos de la API |
-| API REST | Base de Datos | JDBC/SQL | La API persiste y consulta datos de costos |
-| API REST | Módulo Carga de Horas | HTTPS/JSON | Consulta las horas trabajadas y el seniority de los empleados para calcular costos |
-| API REST | Sistema ERP | HTTPS/JSON | Envía información contable y de facturación al ERP de PSA |
-| Módulo Carga de Horas | API REST | HTTPS/JSON | onsume los costos mensuales expuestos por nuestro módulo, según la minuta del 30/10 |
+| SPA (Frontend) | API Application | HTTP/REST | El frontend consume endpoints como /api/costos-rol, /api/reportes/mensual y /api/proyectos |
+| API Application | Base de Datos | JDBC | El backend utiliza SQL nativo (DBConnection) para consultar y actualizar la tabla costo_roles |
+| API Application | API Externa PSA | HTTP/REST | Se consulta para obtener la lista maestra de Proyectos y Recursos (Empleados) |
+| API Application | API Squad 5 | HTTP/REST | Se consulta para obtener la carga de horas imputadas por proyecto y mes |
 
 ## Notas Adicionales
 
@@ -76,5 +77,5 @@ Este diseño establece los 3 contenedores principales que nuestro Squad deberá 
 
 ---
 
-**Versión:** 1.0  
-**Estado:** Borrador
+**Versión:** 2.0  
+**Estado:** Aprobado

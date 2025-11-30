@@ -16,11 +16,13 @@ public class UpdateCostoService {
         this.dbConnection = dbConnection;
     }
 
-    public void actualizarCosto(String id, Double costo, LocalDate inicio, LocalDate fin) throws SQLException {
+    public void actualizarCosto(String id, Double costo, int mes, int anio) throws SQLException {
         try (Connection conn = dbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(QUERY)) {
             String costo_bdd = costo.toString();
             ps.setString(1, costo_bdd);
+            LocalDate inicio = LocalDate.of(anio, mes, 1);
+            LocalDate fin = LocalDate.of(anio, mes, LocalDate.of(anio, mes, 1).lengthOfMonth());
             ps.setDate(2, Date.valueOf(inicio));
             ps.setDate(3, Date.valueOf(fin));
             ps.setString(4, id); // El WHERE id_costo = ?

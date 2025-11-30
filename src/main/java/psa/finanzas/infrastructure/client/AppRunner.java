@@ -36,16 +36,7 @@ import java.util.UUID;
 
         @Override
         public void run(String... args) throws Exception {
-
             db.createTables();
-
-            String id = UUID.randomUUID().toString();
-            LocalDate hoy = LocalDate.now();
-            LocalDate dentroDeUnMes = hoy.plusMonths(1);
-
-            serviceC.crear_costo(id, hoy, dentroDeUnMes, "35.00", "Hola");
-            serviceU.actualizarCosto(id, 30.0,hoy,dentroDeUnMes);
-
         }
     }
 

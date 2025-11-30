@@ -4,6 +4,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import psa.finanzas.domain.CostoRol;
 import psa.finanzas.domain.CostoDTO;
+import psa.finanzas.service.ConsumoAPIService;
 import psa.finanzas.service.CostoRolService;
 import psa.finanzas.service.CreateCostoService;
 import psa.finanzas.service.UpdateCostoService;
@@ -20,11 +21,13 @@ public class CostoRolController {
     private final CostoRolService costoRolService;
     private final CreateCostoService createCostoService;
     private final UpdateCostoService updateCostoService;
+    private final ConsumoAPIService consumoApiService;
 
-    public CostoRolController(CostoRolService s, CreateCostoService c, UpdateCostoService u) {
+    public CostoRolController(CostoRolService s, CreateCostoService c, UpdateCostoService u, ConsumoAPIService a) {
         this.costoRolService = s;
         this.createCostoService = c;
         this.updateCostoService = u;
+        this.consumoApiService = a;
     }
 
     @GetMapping
@@ -33,17 +36,19 @@ public class CostoRolController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> obtenerCostoRolPorId(@PathVariable String id) {
+    public ResponseEntity<?> obtenerCostosRolPorId(@PathVariable String id) {
         try {
-            CostoRol costo = costoRolService.obtenerCostoRol(id);
+            List<CostoRol> costos = costoRolService.obtenerCostosPorRol(id);
 
-            if (costo == null) {
-                return ResponseEntity.status(404).body(Map.of("error", "Costo no encontrado"));
+            if (costos == null || costos.isEmpty()) {
+                return ResponseEntity.status(404)
+                        .body(Map.of("error", "No se encontraron costos para el rol " + id));
             }
 
-            return ResponseEntity.ok(costo);
+            return ResponseEntity.ok(costos);
         } catch (Exception e) {
-            return ResponseEntity.internalServerError().body(Map.of("error", e.getMessage()));
+            return ResponseEntity.internalServerError()
+                    .body(Map.of("error", e.getMessage()));
         }
     }
     
@@ -51,8 +56,8 @@ public class CostoRolController {
     public ResponseEntity<?> crearCosto(@RequestBody CostoDTO request) {
         try {
             String idNuevo = UUID.randomUUID().toString();
-            String nombreRolCompleto = request.getRolId() + " " + request.getSeniority();
-            createCostoService.crear_costo(idNuevo, request.getFechaInicio(), request.getFechaFin(), request.getCosto(), nombreRolCompleto);
+            String idRol = consumoApiService.obtenerIdRol(request.getNombre(), request.getExperiencia());
+            createCostoService.crear_costo(idNuevo, request.getMes(), request.getAnio(), request.getCosto(), idRol);
             return ResponseEntity.ok(Map.of("message", "Costo creado", "id", idNuevo));
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(Map.of("error", e.getMessage()));
@@ -67,8 +72,8 @@ public class CostoRolController {
             updateCostoService.actualizarCosto(
                 id, 
                 costo, 
-                request.getFechaInicio(), 
-                request.getFechaFin()
+                request.getMes(),
+                request.getAnio()
             );
             return ResponseEntity.ok(Map.of("message", "Costo actualizado correctamente"));
         } catch (SQLException e) {

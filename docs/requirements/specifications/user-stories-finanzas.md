@@ -20,7 +20,7 @@
 | US-005 | Reporte de costos por proyecto | Como Gerente de Finanzas, cuando necesito analizar el gasto de un proyecto, en la sección de Reportes de Finanzas, quiero consultar un reporte de costos totales (M.O. y otros) porque necesito analizar el detalle de sus gastos. | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | [reporte_costos_proyecto.feature](../../../src/features/reporte_costos_proyecto/reporte_costos_proyecto.feature) | US-001, US-002 |
 | US-006 | Reporte de costos mensuales | Como Gerente de Finanzas, cuando realizo el cierre contable del mes, en la sección de Reportes de Finanzas, quiero consultar un reporte de costos consolidados por mes porque necesito evaluar el flujo de egresos de la compañía. | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | [reporte_costos_mes.feature](../../../src/features/reporte_costos_mes/reporte_costos_mes.feature) | US-005 |
 | US-007 | Reporte de rentabilidad | Como Gerente de Finanzas, cuando necesito evaluar el desempeño de un proyecto, en la sección de Reportes de Finanzas, quiero consultar un reporte que compare ingresos vs. egresos porque necesito determinar si el proyecto es rentable o no. | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | [reporte_rentabilidad.feature](../../../src/features/reporte_rentabilidad/reporte_rentabilidad.feature) | US-003, US-004, US-005 |
-| US-008 | Automatización de facturación y carga horaria | Como Gerente de Finanzas, cuando se registran las horas trabajadas en proyectos, donde la información se sincroniza desde el módulo de carga de horas, quiero que el sistema calcule y genere automáticamente los hitos de facturación porque necesito reducir errores y tiempos en el proceso de facturación. | [Minuta - Gerente de Finanzas 1](../../../src/meetings/meeting-20250918-gerente-de-finanzas.md) | [src/features/facturacion-automatica/facturacion-automatica.feature](../src/features/facturacion-automatica/facturacion-automatica.feature) | US-005, US-007 |
+| US-008 | Automatización de facturación y carga horaria | Como Gerente de Finanzas, cuando se registran las horas trabajadas en proyectos, donde la información se sincroniza desde el módulo de carga de horas, quiero que el sistema calcule y genere automáticamente los hitos de facturación porque necesito reducir errores y tiempos en el proceso de facturación. | [Minuta - Gerente de Finanzas 1](../../meetings/meeting-20250918-gerente-de-finanzas.md) | [src/features/facturacion-automatica/facturacion-automatica.feature](../../../src/features/facturacion-automatica/facturacion-automatica.feature) | US-005, US-007 |
 
 ## Estructura de Feature Files
 
@@ -66,4 +66,4 @@ Feature: [Nombre de la funcionalidad]
 ---
 
 **Versión:** 2.0  
-**Estado:** [Borrador]
+**Estado:** Aprobado

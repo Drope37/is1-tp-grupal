@@ -4,32 +4,28 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import java.time.LocalDate;
 
 public class CostoDTO {
-    private String rolId;
-    private String seniority;
+    private String nombre;
+    private String experiencia;
     private String costo;
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    private LocalDate fechaInicio;
-
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-    private LocalDate fechaFin;
+    private int mes;
+    private int anio;
 
     // Constructor vacío necesario para Spring
     public CostoDTO() {}
 
     // Getters y Setters
-    public String getRolId() { return rolId; }
-    public void setRolId(String rolId) { this.rolId = rolId; }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nom) { this.nombre = nom; }
 
-    public String getSeniority() { return seniority; }
-    public void setSeniority(String seniority) { this.seniority = seniority; }
+    public String getExperiencia() { return experiencia; }
+    public void setExperiencia(String exp) { this.experiencia = exp; }
 
     public String getCosto() { return costo; }
     public void setCosto(String costo) { this.costo = costo; }
 
-    public LocalDate getFechaInicio() { return fechaInicio; }
-    public void setFechaInicio(LocalDate fechaInicio) { this.fechaInicio = fechaInicio; }
+    public int getMes() { return mes; }
+    public void setMes(int mes) { this.mes = mes; }
 
-    public LocalDate getFechaFin() { return fechaFin; }
-    public void setFechaFin(LocalDate fechaFin) { this.fechaFin = fechaFin; }
+    public int getAnio() { return this.anio; }
+    public void setAnio(int anio) { this.anio = anio; }
 }

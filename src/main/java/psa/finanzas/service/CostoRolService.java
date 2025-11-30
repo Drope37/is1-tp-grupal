@@ -21,4 +21,8 @@ public class CostoRolService {
     public CostoRol obtenerCostoRol(String rolId) {
         return costoRolRepository.obtenerCostoPorRol(rolId);
     }
+
+    public List<CostoRol> obtenerCostosPorRol(String rolId) {
+        return costoRolRepository.obtenerCostosPorRol(rolId);
+    }
 }
