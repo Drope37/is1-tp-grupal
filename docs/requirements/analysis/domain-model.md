@@ -84,6 +84,7 @@
   - Clasificar al personal según su experiencia.  
 - **Atributos principales:** `nombre`, `pagaHoraria`.
 
+
 ## Relaciones entre Entidades
 
 | Entidad Origen | Relación | Entidad Destino | Descripción |

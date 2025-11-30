@@ -18,4 +18,5 @@ public class CostoRol {
     public String getRolId() { return rolId; }
     public double getCosto() { return costo; }
     public LocalDate getFecha() { return fecha; }
+
 }

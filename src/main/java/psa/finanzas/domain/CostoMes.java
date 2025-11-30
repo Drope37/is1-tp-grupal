@@ -17,4 +17,5 @@ public class CostoMes {
 		 this.mes = mes;
 		 this.costo = costo;
 	 }
+
 }

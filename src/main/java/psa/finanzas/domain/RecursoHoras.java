@@ -23,5 +23,4 @@ public class RecursoHoras {
 	 public double getHoras() {
 		 return horasDelMes;
 	 }
-	 
 }
