@@ -10,5 +10,18 @@ public class Rol {
         this.nombre = nombre;
         this.experiencia = experiencia;
     }
+    public String getId() {
+        return id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getExperiencia() {
+        return experiencia;
+    }
+
+
 
 }

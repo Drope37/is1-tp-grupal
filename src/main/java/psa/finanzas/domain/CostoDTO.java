@@ -4,8 +4,8 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import java.time.LocalDate;
 
 public class CostoDTO {
-    private String rolId;
-    private String seniority;
+    private String nombre;
+    private String experiencia;
     private String costo;
     private int mes;
     private int anio;
@@ -14,11 +14,11 @@ public class CostoDTO {
     public CostoDTO() {}
 
     // Getters y Setters
-    public String getRolId() { return rolId; }
-    public void setRolId(String rolId) { this.rolId = rolId; }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nom) { this.nombre = nom; }
 
-    public String getSeniority() { return seniority; }
-    public void setSeniority(String seniority) { this.seniority = seniority; }
+    public String getExperiencia() { return experiencia; }
+    public void setExperiencia(String exp) { this.experiencia = exp; }
 
     public String getCosto() { return costo; }
     public void setCosto(String costo) { this.costo = costo; }

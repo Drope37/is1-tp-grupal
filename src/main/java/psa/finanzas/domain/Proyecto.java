@@ -38,9 +38,4 @@ public class Proyecto {
         this.descripcion = descripcion;
     }
 
-    public void print() {
-        System.out.println("ID: " + id);
-        System.out.println("Nombre: " + nombre);
-        System.out.println("Descripción: " + descripcion);
-    }
 }

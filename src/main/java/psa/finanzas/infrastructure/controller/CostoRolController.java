@@ -4,6 +4,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import psa.finanzas.domain.CostoRol;
 import psa.finanzas.domain.CostoDTO;
+import psa.finanzas.service.ConsumoAPIService;
 import psa.finanzas.service.CostoRolService;
 import psa.finanzas.service.CreateCostoService;
 import psa.finanzas.service.UpdateCostoService;
@@ -20,11 +21,13 @@ public class CostoRolController {
     private final CostoRolService costoRolService;
     private final CreateCostoService createCostoService;
     private final UpdateCostoService updateCostoService;
+    private final ConsumoAPIService consumoApiService;
 
-    public CostoRolController(CostoRolService s, CreateCostoService c, UpdateCostoService u) {
+    public CostoRolController(CostoRolService s, CreateCostoService c, UpdateCostoService u, ConsumoAPIService a) {
         this.costoRolService = s;
         this.createCostoService = c;
         this.updateCostoService = u;
+        this.consumoApiService = a;
     }
 
     @GetMapping
@@ -49,28 +52,12 @@ public class CostoRolController {
         }
     }
     
-    /*
-    @GetMapping("/{id}")
-    public ResponseEntity<?> obtenerCostoRolPorId(@PathVariable String id) {
-        try {
-            CostoRol costo = costoRolService.obtenerCostoRol(id);
-
-            if (costo == null) {
-                return ResponseEntity.status(404).body(Map.of("error", "Costo no encontrado"));
-            }
-
-            return ResponseEntity.ok(costo);
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body(Map.of("error", e.getMessage()));
-        }
-    }*/
-    
     @PostMapping
     public ResponseEntity<?> crearCosto(@RequestBody CostoDTO request) {
         try {
             String idNuevo = UUID.randomUUID().toString();
-            String nombreRolCompleto = request.getRolId() + " " + request.getSeniority();
-            createCostoService.crear_costo(idNuevo, request.getMes(), request.getAnio(), request.getCosto(), nombreRolCompleto);
+            String idRol = consumoApiService.obtenerIdRol(request.getNombre(), request.getExperiencia());
+            createCostoService.crear_costo(idNuevo, request.getMes(), request.getAnio(), request.getCosto(), idRol);
             return ResponseEntity.ok(Map.of("message", "Costo creado", "id", idNuevo));
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(Map.of("error", e.getMessage()));
