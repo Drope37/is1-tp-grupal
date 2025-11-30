@@ -20,7 +20,7 @@
 | US-005 | Reporte de costos por proyecto | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | 16/10/2025 | Aprobada | Core del MVP |
 | US-006 | Reporte de costos mensuales | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | 16/10/2025 | Aprobada | Core del MVP |
 | US-007 | Reporte de rentabilidad | [Minuta - Gerente de Finanzas 2](../../meetings/meeting-20251016-gerente-de-finanzas.md) | 16/10/2025 | Aprobada | Compara ingresos vs. egresos. Fuera del MVP (requiere ingresos) |
-| US-008 | Automatización de facturación | [Minuta - Gerente de Finanzas 1](../../../src/meetings/meeting-20250918-gerente-de-finanzas.md) | 18/09/2025 | Aprobada | Automatizar facturación basado en horas. Fuera del MVP |
+| US-008 | Automatización de facturación | [Minuta - Gerente de Finanzas 1](../../meetings/meeting-20250918-gerente-de-finanzas.md) | 18/09/2025 | Aprobada | Automatizar facturación basado en horas. Fuera del MVP |
 
 ## Resumen de Trazabilidad
 
@@ -35,9 +35,9 @@
 
 ## Notas Adicionales
 
-No hay notas adicionales
+Las historias de usuario marcadas como "Fuera del MVP" en la columna de Observaciones se mantienen en la matriz para asegurar la trazabilidad completa de los requisitos relevados, aunque su implementación esté diferida para futuras iteraciones
 
 ---
 
-**Versión:** 1.0  
-**Estado:** Borrador
+**Versión:** 1.0
+**Estado:** Aceptado
