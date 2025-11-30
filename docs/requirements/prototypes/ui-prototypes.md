@@ -1,61 +1,32 @@
-# Prototipos de Interfaz - [Nombre del Módulo]
+# Prototipos de Interfaz - Finanzas
 
 ## Información del Documento
 
 | Campo | Valor |
 |-------|-------|
 | **Módulo** | Finanzas |
-| **Squad** | 1 |
+| **Squad** | Squad 1 |
 | **Fecha de creación** | 02/11/2025 |
-| **Última actualización** | 02/11/2025 |
+| **Última actualización** | 29/11/2025 |
 
 ## Prototipos de HDU Significativas
 
-### HDU-001: Configuración de costos de mano de obra
+### US-001: Configuración de costos de mano de obra
 
-**Descripción:** Registrar las tarifas de costo por hora para cada nivel de seniority para poder asociarles un período de vigencia y así evitar la carga manual repetitiva y asegurar que los cálculos de costos usen siempre los valores correctos.
+**Descripción:** Pantalla administrativa para registrar las tarifas de costo por hora para cada nivel de seniority, permitiendo definir la vigencia (fecha desde/hasta) para evitar cargas manuales repetitivas
 
 **Prototipo:**
 - **Wireframe:** https://www.figma.com/site/kEf4YLBQqc9ve6ftAB9cVv/Costos-de-mano-de-obra--Copy-?node-id=0-1&t=AGgZqOeDfkXHQppn-1
-- **Mockup:** [Enlace a mockup - Figma/Sketch/etc.]
-- **Prototipo Interactivo:** [Enlace a prototipo - Figma/InVision/etc.]
+- **Mockup:** Sin desarrollar
+- **Prototipo Interactivo:** Sin desarrollar
 
 **Criterios de Aceptación:**
-- [ ] [Criterio 1]
-- [ ] [Criterio 2]
-- [ ] [Criterio 3]
+- [ ] El sistema debe permitir ingresar un monto monetario positivo.
+- [ ] La fecha de fin de vigencia debe ser posterior a la fecha de inicio.
+- [ ] El sistema debe bloquear la creación si ya existe una tarifa vigente para el mismo rol en el periodo seleccionado (solapamiento)
+- [ ] Al guardar, se debe mostrar un mensaje de confirmación "Tarifa guardada correctamente"
 
 ---
-
-### HDU-002: [Nombre de la Historia de Usuario]
-
-**Descripción:** [Descripción breve de la funcionalidad]
-
-**Prototipo:**
-- **Wireframe:** [Enlace a wireframe - Figma/Balsamiq/etc.]
-- **Mockup:** [Enlace a mockup - Figma/Sketch/etc.]
-- **Prototipo Interactivo:** [Enlace a prototipo - Figma/InVision/etc.]
-
-**Criterios de Aceptación:**
-- [ ] [Criterio 1]
-- [ ] [Criterio 2]
-- [ ] [Criterio 3]
-
----
-
-### HDU-003: [Nombre de la Historia de Usuario]
-
-**Descripción:** [Descripción breve de la funcionalidad]
-
-**Prototipo:**
-- **Wireframe:** [Enlace a wireframe - Figma/Balsamiq/etc.]
-- **Mockup:** [Enlace a mockup - Figma/Sketch/etc.]
-- **Prototipo Interactivo:** [Enlace a prototipo - Figma/InVision/etc.]
-
-**Criterios de Aceptación:**
-- [ ] [Criterio 1]
-- [ ] [Criterio 2]
-- [ ] [Criterio 3]
 
 ## Herramientas Recomendadas
 
@@ -76,9 +47,9 @@
 
 ## Notas Adicionales
 
-[Información adicional sobre los prototipos, consideraciones de diseño, o cualquier detalle relevante]
+Sin información adicional
 
 ---
 
 **Versión:** 1.0  
-**Estado:** [Borrador/En revisión/Aprobado]
+**Estado:** Aprobado

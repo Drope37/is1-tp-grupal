@@ -7,7 +7,7 @@
 | **Squad** 			   | squad 1    |
 | **Módulo asignado** 	   | Finanzas   |
 | **Fecha de creación**    | 18/10/2025 |
-| **Última actualización** | 18/10/2025 |
+| **Última actualización** | 29/11/2025 |
 
 
 ## Resumen Ejecutivo
@@ -36,36 +36,38 @@ Además, el módulo contempla la posibilidad de configurar costos por vigencias,
 
 ## Interacciones con Otros Módulos
 
-El módulo tendrá interacción directa con el módulo de Carga de Horas, ya que dicha integración resulta fundamental para el cálculo de los costos por proyecto. Las horas registradas por los recursos constituirán la base de información sobre la cual se determinarán los costos de mano de obra, permitiendo reflejar con precisión el esfuerzo invertido en cada proyecto y su correspondiente impacto económico.
+El módulo tendrá interacción directa con el módulo de Carga de Horas, ya que dicha integración resulta fundamental para el cálculo de los costos por proyecto. Las horas registradas por los recursos constituirán la base de información sobre la cual se determinarán los costos de mano de obra.
 
 ### Módulos que Consumen este Módulo
 | Módulo | Tipo de Interacción | Descripción |
 |--------|---------------------|-------------|
-| [Módulo] | [API/Evento/Directa] | [Qué información necesita] |
+| Gestión Carga de Horas | API (REST) | Consume la consulta de costos mensuales para mostrar el valor monetario de las horas cargadas |
 
 ### Módulos que este Módulo Consume
 | Módulo | Tipo de Interacción | Descripción |
 |--------|-------------------|-------------|
-| Gestión carga de horas | API | Se consume información de recursos (identificación y tipo), horas cargadas, proyectos y asignaciones de recursos a proyectos. |
+| Gestión Carga de Horas | API (REST) | Se consume información de horas cargadas por proyecto y recurso para calcular el costo de mano de obra |
+| Gestión de Recursos (Externo) | API (REST) | Se consume el listado de empleados, roles y seniorities para asociar tarifas |
+| Gestión de Proyectos (Externo) | API (REST) | Se consume el listado de proyectos activos para imputar costos e ingresos |
 
 ## Consideraciones Técnicas
 
 La información del módulo de gestión de carga de horas debe estar disponible para cuando se requiera por parte del módulo financiero.
 
 ### Tecnologías Principales
-- [Tecnología 1]
-- [Tecnología 2]
-- [Tecnología 3]
+- **Backend:** Java 17, Spring Boot
+- **Frontend:** React, TailwindCSS
+- **Base de Datos:** PostgreSQL (NeonDB) con acceso vía JDBC
 
 ### Dependencias Externas
-- [Dependencia 1]
-- [Dependencia 2]
+- **API MuleSoft (PSA):** Fuente de verdad para Proyectos y Recursos
+- **API Squad 5:** Fuente de verdad para las Horas trabajadas
 
 ## Notas Adicionales
 
-[Información adicional, consideraciones especiales, o cualquier detalle relevante]
+El módulo maneja su propia persistencia para las tarifas (costo_roles), pero no persiste datos de proyectos ni empleados, actuando como un agregador de información financiera sobre entidades externas
 
 ---
 
 **Versión:** 1.0  
-**Estado:** [Borrador/En revisión/Aprobado]
+**Estado:** Aprobado

@@ -4,7 +4,7 @@
 
 | Campo 				   | Valor |
 |--------------------------|-------|
-| **Módulo** 			   | Organigrama |
+| **Módulo** 			   | Finanzas    |
 | **Squad** 			   | Squad 1     |
 | **Fecha de creación**    | 06/10/2025  |
 | **Última actualización** | 18/10/2025  |
@@ -35,7 +35,11 @@ graph TD
 | Product owner (Tomás Bruneresqui) 			| Nexo entre el negocio y el equipo de desarrollo. Su misión principal es maximizar el valor del producto que desarrolla el equipo |
 | Desarrolladores 						    	| Serán quienes llevarán a cabo el desarrollo del nuevo sistema a producir |
 
+## Notas Adicionales
+
+Este organigrama refleja la estructura jerárquica de los interesados directos e indirectos que influyen en el desarrollo del módulo de Finanzas
+
 ---
 
 **Versión:** 2.0  
-**Estado:** [Borrador]
+**Estado:** Aprobado
