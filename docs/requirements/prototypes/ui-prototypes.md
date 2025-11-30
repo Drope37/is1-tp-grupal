@@ -16,7 +16,7 @@
 **Descripción:** Pantalla administrativa para registrar las tarifas de costo por hora para cada nivel de seniority, permitiendo definir la vigencia (fecha desde/hasta) para evitar cargas manuales repetitivas
 
 **Prototipo:**
-- **Wireframe:** https://www.figma.com/site/kEf4YLBQqc9ve6ftAB9cVv/Costos-de-mano-de-obra--Copy-?node-id=0-1&t=AGgZqOeDfkXHQppn-1
+- **Wireframe:** https://www.figma.com/design/OPCwGq9lcpRufew6Vxu4x9/PSA-GestionManoDeObra?node-id=0-1&t=Vs1HQBZxvFd9vS8n-1
 - **Mockup:** Sin desarrollar
 - **Prototipo Interactivo:** Sin desarrollar
 
