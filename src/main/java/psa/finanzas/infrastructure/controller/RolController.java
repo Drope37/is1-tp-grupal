@@ -21,8 +21,31 @@ public class RolController {
         this.consumoAPIService = consumoAPIService;
     }
     
-    @GetMapping
-    public List<Rol> obtenerRoles() {
-    	 return consumoAPIService.obtenerRoles();
+    @GetMapping("/nombres")
+    public List<String> obtenerNombreRoles() {
+        List<Rol> roles = consumoAPIService.obtenerRoles();
+        Set<String> nombresOrdenados = new TreeSet<>();
+
+        for (Rol rol : roles) {
+            if (rol != null && rol.getNombre() != null) {
+                nombresOrdenados.add(rol.getNombre());
+            }
+        }
+
+        return new ArrayList<>(nombresOrdenados);
+     }
+
+    @GetMapping("/experiencias")
+    public List<String> obtenerExperienciasRoles() {
+        List<Rol> roles = consumoAPIService.obtenerRoles();
+        Set<String> nombresOrdenados = new TreeSet<>();
+
+        for (Rol rol : roles) {
+            if (rol != null && rol.getNombre() != null) {
+                nombresOrdenados.add(rol.getExperiencia());
+            }
+        }
+
+        return new ArrayList<>(nombresOrdenados);
      }
 }
