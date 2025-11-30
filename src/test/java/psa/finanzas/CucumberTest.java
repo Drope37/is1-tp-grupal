@@ -1,4 +1,4 @@
-package ar.edu.fiuba.atlas;
+package psa.finanzas;
 
 import static io.cucumber.junit.platform.engine.Constants.FILTER_TAGS_PROPERTY_NAME;
 import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
@@ -13,7 +13,7 @@ import org.junit.platform.suite.api.Suite;
 @IncludeEngines("cucumber")
 @SelectClasspathResource("features")
 @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty")
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "ar.edu.fiuba.atlas.steps")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "psa.finanzas.steps")
 @ConfigurationParameter(key = FILTER_TAGS_PROPERTY_NAME, value = "not @pending")
 public class CucumberTest {
     // Runner de Cucumber configurado con JUnit Platform
