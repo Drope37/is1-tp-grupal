@@ -89,5 +89,19 @@ export const ApiService = {
             console.error("Error obteniendo reporte:", error);
             throw error;
         }
+    },
+
+    // 6. Obtener Roles (GET)
+    obtenerRoles: async () => {
+        try {
+            const response = await fetch(`${BASE_URL}/roles`);
+            if (!response.ok) {
+                throw new Error(`Error ${response.status}: No se pudieron cargar los roles.`);
+            }
+            return await response.json();
+        } catch (error) {
+            console.error("Error de red o servidor:", error);
+            throw error;
+        }
     }
 };

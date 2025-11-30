@@ -33,25 +33,20 @@ const CostosPage = () => {
     const loadData = async () => {
         setLoading(true);
         try {
-            const data = await ApiService.obtenerCostosVigentes();
-
+            const [data, roles] = await Promise.all([
+                ApiService.obtenerCostosVigentes(),
+                ApiService.obtenerRoles().catch(() => [])
+            ]);
+            const rolesMap = {};
+            roles.forEach(r => { if (r?.id) rolesMap[r.id] = r; });
+            
             const datosProcesados = data.map(item => {
-                // Lógica visual para separar Rol de Seniority si vienen juntos
-                const rolCompleto = item.rolId || item.rol || '';
-                let rolDisplay = rolCompleto;
-                let seniorityDisplay = item.seniority || 'N/A';
-
-                // Lógica de separación simple para corregir la visualización
-                if ((!item.seniority || item.seniority === 'N/A') && rolCompleto.includes(' ')) {
-                    const partes = rolCompleto.split(' ');
-                    const posibleSeniority = partes[partes.length - 1];
-                    if (['Senior', 'Semi-Senior', 'Junior'].includes(posibleSeniority)) {
-                        seniorityDisplay = posibleSeniority;
-                        rolDisplay = partes.slice(0, -1).join(' ');
-                    }
-                }
-                
-                return { ...item, rolDisplay, seniorityDisplay };
+                const rol = rolesMap[item.rolId];
+                return { 
+                    ...item, 
+                    rolDisplay: rol?.nombre || item.rolId || 'N/A',
+                    seniorityDisplay: rol?.experiencia || 'N/A'
+                };
             });
             
             setCostos(datosProcesados);
@@ -104,8 +99,8 @@ const CostosPage = () => {
         e.preventDefault();
         
         const datosCosto = { 
-            rolId: formData.rol, 
-            seniority: formData.seniority,
+            nombre: formData.rol, 
+            experiencia: formData.seniority,
             costo: formData.costo.toString(),
             mes: parseInt(formData.mes),
             anio: parseInt(formData.anio)

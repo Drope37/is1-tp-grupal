@@ -22,6 +22,11 @@ public class RolController {
         this.consumoAPIService = consumoAPIService;
     }
 
+    @GetMapping
+    public List<Rol> obtenerRoles() {
+        return consumoAPIService.obtenerRoles();
+    }
+
     @GetMapping("/nombres")
     public List<String> obtenerNombreRoles() {
         List<Rol> roles = consumoAPIService.obtenerRoles();
