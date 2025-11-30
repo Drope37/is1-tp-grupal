@@ -6,7 +6,6 @@ public class Proyecto {
     private String descripcion;
     
     public Proyecto() {
-    	
     }
     
     public Proyecto(String id, String nombre, String descripcion) {

@@ -29,7 +29,8 @@ public class ReporteController {
         List<Proyecto> proyectos = consumoAPIService.obtenerProyectos();
 
         CalculadoraCostoProyecto calculadora = new CalculadoraCostoProyecto(dbConnection);
-
-        return calculadora.calcularCostoProyectos(proyectos);
+        
+        int anio = 2025;
+        return calculadora.calcularCostoProyectos(proyectos, anio);
     }
 }

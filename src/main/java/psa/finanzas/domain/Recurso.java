@@ -10,7 +10,7 @@ public class Recurso {
     private String dni;
     private String rolId;
 
-    public Recurso() {}
+    public Recurso() {} 
 
     public Recurso(String id, String nombre, String apellido, String dni, String rolId) {
         this.id = id;

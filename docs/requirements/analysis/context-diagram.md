@@ -15,21 +15,23 @@
 graph TB
     subgraph "External Users"
         U1[Gerente de Finanzas]
+        U2[Desarrollador]
     end
 
     subgraph "External Systems"
-        ES1[Módulo Gestion Carga de Horas]
-        ES2[Sistema ERP]
+        ES1[API Gestión Horas (Squad 5)]
+        ES2[PSA Core (MuleSoft)]
     end
 
     subgraph "Our System"
         S1[Módulo Finanzas]
     end
 
-    U1 -- "Configura tarifas, registra ingresos/egresos y consulta reportes" --> S1
-    S1 -- "Consulta horas trabajadas y seniority de empleados" --> ES1
-    S1 -- "Envía hitos de facturación e información contable" --> ES2
-    ES1 -- "Consulta costos mensuales" --> S1
+    U1 -- "Configura tarifas, visualiza reportes de costos y rentabilidad" --> S1
+    U2 -- "Registra carga de horas en proyectos" --> S1
+    
+    S1 -- "Consulta horas imputadas por recurso" --> ES1
+    S1 -- "Consulta Proyectos, Recursos y Roles vigentes" --> ES2
 ```
 
 *Diagrama de contexto del módulo Finanzas mostrando las interacciones con usuarios y sistemas externos*
@@ -38,22 +40,23 @@ graph TB
 
 ### Sistema Principal
 - **Nombre:** Modulo Finanzas
-- **Propósito:** Permitir el registro, seguimiento y análisis financiero de los proyectos y productos gestionados en PSA
+- **Propósito:** Centralizar la gestión económica de los proyectos, calculando costos basados en horas trabajadas y tarifas por rol, y comparándolos con los ingresos
 - **Responsabilidades:**
-    - Gestionar costos de mano de obra (basado en tarifas por seniority) y costos operativos
-    - Registrar ingresos por licencias e implementaciones (Fixed Price / Time & Material)
-    - Generar reportes de costos y rentabilidad por proyecto y por mes
+    - Gestión de tarifas (Costos por Rol/Seniority)
+    - Cálculo de costos mensuales por proyecto (integrando horas de Squad 5)
+    - Generación de reportes de rentabilidad
 
 ### Usuarios Externos
 | Usuario | Descripción | Interacciones |
 |---------|-------------|---------------|
-| Gerente de Finanzas | Responsable de la contabilidad, costos y facturación de la empresa | Utiliza el módulo para configurar tarifas, registrar todos los movimientos financieros (ingresos/egresos) y consumir reportes para la toma de decisiones |
+| Gerente de Finanzas | Responsable de la rentabilidad de la empresa | Configura los costos de los roles, registra ingresos y consulta reportes financieros para la toma de decisiones |
+| Gerente de Finanzas | Empleado técnico de la empresa | Accede al sistema para cargar sus horas trabajadas en los proyectos asignados |
 
 ### Sistemas Externos
 | Sistema | Descripción | Tipo de Interacción |
 |---------|-------------|-------------------|
-| Módulo Gestión Carga de Horas | Sistema que gestiona las horas trabajadas. Nuestro módulo le consulta horas y ellos consultan los costos mensuales | API |
-| Sistema ERP | Software de planificación de recursos empresariales existente en PSA | API |
+| API Gestión Horas (Squad 5) | Sistema externo que almacena o valida la lógica de tiempos | API REST (Consulta de horas) |
+| PSA Core (MuleSoft) | Sistema central de la empresa (Legacy/Integración) | API REST (Consulta de Proyectos, Empleados y Roles) |
 
 ## Notas Adicionales
 
@@ -62,4 +65,4 @@ Este diagrama define el límite de nuestro sistema. Todo lo que está fuera del 
 ---
 
 **Versión:** 1.0
-**Estado:** Borrador
+**Estado:** Aprobado

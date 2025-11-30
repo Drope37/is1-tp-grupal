@@ -1,10 +1,10 @@
-# Onion Model 
+# Onion Model - Finanzas
 
 ## Información del Documento
 
 | Campo | Valor |
 |-------|-------|
-| **Módulo** | Onion model |
+| **Módulo** | Finanzas |
 | **Squad** | Squad 1 |
 | **Fecha de creación** | 06/10/2025 |
 | **Última actualización** | 13/10/2025 |
@@ -39,9 +39,14 @@
 | Squad 1 | Desarrolladores | Medio | Bajo | Alto | Media |
 
 ## Diagrama de Stakeholders
-**Los stakeholders de azul son los identificados y los que están de blanco no.**
 
 ![Onion Model Diagram](../../../images/diagrams/onion-model.png)
+
+*Diagrama del modelo de capas de stakeholders para el módulo Finanzas. Los stakeholders de azul son los identificados y los que están de blanco no*
+
+## Notas Adicionales
+
+Este modelo prioriza a los gerentes de áreas operativas (Finanzas, Marketing, Operaciones) como el núcleo debido a su interacción directa con la gestión de costos y recursos que ofrece el módulo
 
 ---
 
