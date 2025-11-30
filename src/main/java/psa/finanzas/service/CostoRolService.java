@@ -3,6 +3,7 @@ package psa.finanzas.service;
 import org.springframework.stereotype.Service;
 import psa.finanzas.domain.CostoRol;
 import psa.finanzas.infrastructure.repository.CostoRolRepository;
+import java.time.LocalDate;
 
 import java.util.List;
 
@@ -24,5 +25,9 @@ public class CostoRolService {
 
     public List<CostoRol> obtenerCostosPorRol(String rolId) {
         return costoRolRepository.obtenerCostosPorRol(rolId);
+    }
+
+    public CostoRol obtenerCostosPorRolPorFecha(String rolId, LocalDate fecha) {
+        return costoRolRepository.obtenerCostoPorRolPorFecha(rolId, fecha);
     }
 }

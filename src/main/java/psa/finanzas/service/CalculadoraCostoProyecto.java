@@ -55,11 +55,12 @@ public class CalculadoraCostoProyecto {
 			    
 			    //calculo de valor de horas de rol x valor de la hora
 			    for (RecursoHoras recursoHoras : recursosHoras) {
-			    	CostoRol costoRol = costoRolService.obtenerCostoRol(recursoHoras.getIdRol());
-
+			    	CostoRol costoRol = costoRolService.obtenerCostosPorRolPorFecha(recursoHoras.getIdRol(), fecha);
+			    	
 					if (costoRol != null) {
 						valorCostoMes += costoRol.getCosto() * recursoHoras.getHoras();
 					}
+					
 			    }
 			    
 			    //guardo los costos para un mes
