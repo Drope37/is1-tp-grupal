@@ -24,7 +24,7 @@ public class CalculadoraCostoProyecto {
         this.db = connection;
     }
 
-	public List<CostoProyectoMes> calcularCostoProyectos(List<Proyecto> proyectos){
+	public List<CostoProyectoMes> calcularCostoProyectos(List<Proyecto> proyectos, int anio){
 		
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 		ConsumoAPIService api = new ConsumoAPIService(new RestTemplate());
@@ -44,7 +44,7 @@ public class CalculadoraCostoProyecto {
 			for (int mes = 1; mes <= 12; mes++) {
 				
 				//obtengo la fecha de consulta según lo solicita la API AAAA-MM-DD
-				LocalDate fecha = LocalDate.of(LocalDate.now().getYear(), mes, 1);
+				LocalDate fecha = LocalDate.of(anio, mes, 1);
 			    String mesFormateado = fecha.format(formatter);
 			    String nombreMes = fecha.getMonth().getDisplayName(TextStyle.FULL, new Locale("es", "ES"));
 			    
@@ -60,8 +60,6 @@ public class CalculadoraCostoProyecto {
 					if (costoRol != null) {
 						valorCostoMes += costoRol.getCosto() * recursoHoras.getHoras();
 					}
-					// Si no hay costo cargado para este rol, asumimos 0 y seguimos
-					System.out.println("Alerta: No hay costo configurado para el rol " + recursoHoras.getIdRol());
 			    }
 			    
 			    //guardo los costos para un mes
