@@ -20,7 +20,7 @@
 ### Proyecto
 - **Descripción:** Actividades y recursos utilizados para cumplir un objetivo solicitado por un cliente.  
 - **Responsabilidades:**  
-  - Tener informacion de empleados que trabajan en él.  
+  - Tener informacion de recursos que trabajan en él.  
   - Generar productos.  
 - **Atributos principales:** `codigoProy`, `nombre`, `descripcion`.
 
@@ -31,7 +31,7 @@
 - **Atributos principales:** `codigoCosto`, `costo`, `fecha`.
 
 ### Rol
-- **Descripción:** Representa los costos asociados a un proyecto.  
+- **Descripción:** Representa la función que tiene un recurso en el proyecto
 - **Responsabilidades:**  
   - Indicar la función que cumple un recurso en el proyecto
 - **Atributos principales:** `codigoRol`, `nombre`, `experiencia`.
@@ -44,9 +44,9 @@
 - **Atributos principales:** `codigoRecurso`, `nombre`, `apellido`, `dni`.
 
 ### RecursoHoras
-- **Descripción:** Horas empleadas por un recurso en un periodo  
+- **Descripción:** Horas empleadas por un recurso en un período  
 - **Responsabilidades:**  
-  - Determinar las horas de recurso en un periodo   
+  - Determinar las horas de recurso en un período   
 - **Atributos principales:** `codigoRecursoHora`, `horas`.
 
 
@@ -54,7 +54,7 @@
 
 | Entidad Origen | Relación | Entidad Destino | Descripción |
 |----------------|----------|-----------------|-------------|
-| Proyecto| Uno a muchos | CostoRol | De un proyecto producen muchos costos |
+| Proyecto| Uno a muchos | CostoRol | De un proyecto surgen muchos costos |
 | Proyecto | Muchos a muchos | Recurso | Muchos recursos trabajan en proyectos |
 | CostoRol| Uno a Uno | Rol | El costo esta asociado a un rol |
 | Recurso | Muchos a Uno | Rol | Un recurso tiene un rol asignado |
@@ -70,7 +70,7 @@
 | Rol | codigoRol | Identificador único del rol | String |
 | Rol | nombre | Nombre del rol | String |
 | Rol | experiencia | Niveo de experiencia del rol (senior, junior, ect)  | String 
-| CostoRol | codigoCostoRol | Identificador único del costo. | String 
+| CostoRol | codigoCostoRol | Identificador único del costo de un rol | String 
 | CostoRol | costo | Monto del costo | double 
 | CostoRol | fecha | Fecha de registro del costo | Date 
 | Recurso | codigoRecurso | Identificador único del recurso | String 
