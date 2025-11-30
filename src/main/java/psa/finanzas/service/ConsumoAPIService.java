@@ -21,6 +21,7 @@ public class ConsumoAPIService {
     private static final String HORAS_PROYECTO_MES = "https://tpg-squad-5-2025-2c.onrender.com/resources-time-by-project-id-year-and-month/";
     private static final String ROL_INEX_CREATE = "Se intentó agregar un costo asignado a un rol que no existe";
     private final RestTemplate clienteRest;
+    private final int CANT_ARGS_ROL_COMPLETO = 2;
 
     @Autowired
     public ConsumoAPIService(RestTemplate clienteRest) {
@@ -50,6 +51,19 @@ public class ConsumoAPIService {
            throw new IllegalArgumentException(ROL_INEX_CREATE);
        }
        return rol.get().getId();
+    }
+
+    public String[] obtenerNombreRolPorId(String id){
+        List<Rol> roles = obtenerRoles();
+        Optional<Rol> rol = roles.stream().filter(r -> r.getId().equals(id)).findFirst();
+        if (rol.isEmpty()){
+            throw new IllegalArgumentException(ROL_INEX_CREATE);
+        }
+        Rol rolFinal = rol.get();
+        String[] resultado = new String[CANT_ARGS_ROL_COMPLETO];
+        resultado[0] = rolFinal.getNombre();
+        resultado[1] = rolFinal.getExperiencia();
+        return resultado;
     }
 
     public List<RecursoHoras> consultarHorasProyectoMes(Proyecto proyecto, String mes){

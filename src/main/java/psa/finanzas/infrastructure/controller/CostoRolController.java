@@ -4,11 +4,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import psa.finanzas.domain.CostoRol;
 import psa.finanzas.domain.CostoDTO;
+import psa.finanzas.domain.CostoRolDTO;
 import psa.finanzas.service.ConsumoAPIService;
 import psa.finanzas.service.CostoRolService;
 import psa.finanzas.service.CreateCostoService;
 import psa.finanzas.service.UpdateCostoService;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.Map;
@@ -39,13 +41,17 @@ public class CostoRolController {
     public ResponseEntity<?> obtenerCostosRolPorId(@PathVariable String id) {
         try {
             List<CostoRol> costos = costoRolService.obtenerCostosPorRol(id);
-
             if (costos == null || costos.isEmpty()) {
                 return ResponseEntity.status(404)
                         .body(Map.of("error", "No se encontraron costos para el rol " + id));
             }
-
-            return ResponseEntity.ok(costos);
+            List<CostoRolDTO> costosFinales = new ArrayList<CostoRolDTO>();
+            for (CostoRol costo : costos) {
+                String[] nombreCompleto = consumoApiService.obtenerNombreRolPorId(costo.getRolId());
+               CostoRolDTO costoDTO = new CostoRolDTO(nombreCompleto[0],nombreCompleto[1],costo.getCosto() ,costo.getFecha());
+               costosFinales.add(costoDTO);
+            }
+            return ResponseEntity.ok(costosFinales);
         } catch (Exception e) {
             return ResponseEntity.internalServerError()
                     .body(Map.of("error", e.getMessage()));

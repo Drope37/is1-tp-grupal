@@ -5,19 +5,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b3f3cb68-7723-4381-ba5e-645782225143" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/psa/finanzas/domain/CostoRolDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.14/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.14/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.14/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14/fileHashes/fileHashes.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.14/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.14/fileHashes/fileHashes.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/frontend/psa-finanzas/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/psa/finanzas/domain/CostoDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/psa/finanzas/domain/CostoDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/psa/finanzas/domain/CostoProyectoMes.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/psa/finanzas/domain/CostoProyectoMes.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/psa/finanzas/domain/Proyecto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/psa/finanzas/domain/Proyecto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/psa/finanzas/domain/Rol.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/psa/finanzas/domain/Rol.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/psa/finanzas/infrastructure/client/AppRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/psa/finanzas/infrastructure/client/AppRunner.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/psa/finanzas/infrastructure/controller/CostoRolController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/psa/finanzas/infrastructure/controller/CostoRolController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/psa/finanzas/service/ConsumoAPIService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/psa/finanzas/service/ConsumoAPIService.java" afterDir="false" />
     </list>
@@ -43,18 +39,28 @@
       </state>
     </system>
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.tpg-squad-01-2025-2c [:psa.finanzas.Main.main()].executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;agustin&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/agusdubo/Desktop/IS1/tribu-A-frontend-2025-2C&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Download Sources.executor": "Run",
+    "Gradle.tpg-squad-01-2025-2c [:psa.finanzas.Main.main()].executor": "Run",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "git-widget-placeholder": "agustin",
+    "last_opened_file_path": "/home/agusdubo/Desktop/IS1/tribu-A-frontend-2025-2C",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="psa.finanzas.Main" />
