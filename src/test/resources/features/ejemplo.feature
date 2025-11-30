@@ -4,6 +4,6 @@ Feature: Ejemplo de ejecución Cucumber
   Quiero ejecutar un escenario simple
 
   Scenario: Escenario de prueba básico
-    Given un valor inicial igual a 5
-    When incremento el valor en 3
-    Then el valor resultante debe ser 8
+    Dado un valor inicial igual a 5
+    Cuando incremento el valor en 3
+    Entonces el valor resultante debe ser 8
