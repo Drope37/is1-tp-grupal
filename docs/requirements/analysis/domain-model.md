@@ -17,72 +17,37 @@
 
 ## Entidades del Dominio
 
-### SLA
-- **Descripción:** Define los niveles de servicio acordados con el cliente.
-- **Responsabilidades:**  
-  - Especificar las condiciones y estándares del servicio.    
-- **Atributos principales:** `codSLA`, `valor`, `prioridad`.
-
-### Cliente
-- **Descripción:** Solicita proyectos y servicios a PSA.  
-- **Responsabilidades:**   
-  - Encargar la creación de proyectos.  
-- **Atributos principales:** `codigoCliente`, `nombre`, `tipo`, `codSLA`.
-
 ### Proyecto
 - **Descripción:** Actividades y recursos utilizados para cumplir un objetivo solicitado por un cliente.  
 - **Responsabilidades:**  
   - Tener informacion de empleados que trabajan en él.  
   - Generar productos.  
-- **Atributos principales:** `codigoProy`, `nombre`, `idCliente`, `tipo`, `presupuesto`, `fechaInicio`, `fechaFinEstim`.
+- **Atributos principales:** `codigoProy`, `nombre`, `descripcion`.
 
-### ReporteDeProy
-- **Descripción:** Documento que contiene información relevante sobre el progreso o resultados del proyecto.  
-- **Responsabilidades:**    
-  - Detallar aspectos y resultados del proyecto.  
-  - Contener costos asociados.  
-  - Indicar de donde vienen los costos.  
-- **Atributos principales:** `codReporte`, `detalles`, `tipo`.
-
-### Costo
-- **Descripción:** Representa un gasto asociado a un proyecto o reporte.  
+### CostoRol
+- **Descripción:** Representa los costos asociados a un proyecto.  
 - **Responsabilidades:**  
   - Indicar el valor del costo.  
-  - Indicar el tipo del costo. 
-- **Atributos principales:** `codigoCosto`, `valor`, `detalles`, `tipo`.
+- **Atributos principales:** `codigoCosto`, `costo`, `fecha`.
 
-### Producto
-- **Descripción:** Resultado que surge de la ejecución de un proyecto.  
+### Rol
+- **Descripción:** Representa los costos asociados a un proyecto.  
 - **Responsabilidades:**  
-  - Generar ganancias 
-- **Atributos principales:** `codigoProd`, `nombre`, `descripcion`, `valor`.
+  - Indicar la función que cumple un recurso en el proyecto
+- **Atributos principales:** `codigoRol`, `nombre`, `experiencia`.
 
-### ReporteRentabilidad
-- **Descripción:** Informe que mide la rentabilidad de un producto o proyecto.  
-- **Responsabilidades:**   
-  - Registrar detalles sobre ingresos y costos de un producto.  
-- **Atributos principales:** `codReporte`, `detalles`.
-
-### Ingreso
-- **Descripción:** Representa el dinero que entra a la organización a partir de proyectos o productos.  
-- **Responsabilidades:**  
-  - Indicar el valor del ingreso.  
-  - Indicar el tipo del ingreso. 
-- **Atributos principales:** `codIngreso`, `valor`, `detalles`, `tipo`.
-
-### Empleado
+### Recurso
 - **Descripción:** Persona que trabaja en proyectos dentro de la organización.  
 - **Responsabilidades:**  
   - Participar en proyectos.  
   - Registrar horas trabajadas.   
-- **Atributos principales:** `codigoEmpleado`, `nombre`, `rol`, `pagoXHora`, `horasTrabajadas`, `seniority`.
+- **Atributos principales:** `codigoRecurso`, `nombre`, `apellido`, `dni`.
 
-### Seniority
-- **Descripción:** Define el nivel de experiencia y categoría laboral de un empleado.  
+### RecursoHoras
+- **Descripción:** Horas empleadas por un recurso en un periodo  
 - **Responsabilidades:**  
-  - Determinar la paga horaria de los empleados.  
-  - Clasificar al personal según su experiencia.  
-- **Atributos principales:** `nombre`, `pagaHoraria`.
+  - Determinar las horas de recurso en un periodo   
+- **Atributos principales:** `codigoRecursoHora`, `horas`.
 
 
 ## Relaciones entre Entidades
