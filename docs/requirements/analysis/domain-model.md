@@ -25,7 +25,7 @@
 - **Atributos principales:** `codigoProy`, `nombre`, `descripcion`.
 
 ### CostoRol
-- **Descripción:** Representa los costos asociados a un proyecto.  
+- **Descripción:** Representa los costos de mano de obra asociados a un proyecto.  
 - **Responsabilidades:**  
   - Indicar el valor del costo.  
 - **Atributos principales:** `codigoCosto`, `costo`, `fecha`.
