@@ -2,9 +2,9 @@ name: CI Spring Boot (Gradle)
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main" , "matias2"  ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main" , "matias2"  ]
 
 jobs:
   build-and-test:
