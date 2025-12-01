@@ -8,6 +8,7 @@ import psa.finanzas.service.ConsumoAPIService;
 import psa.finanzas.service.CostoRolService;
 import psa.finanzas.service.CreateCostoService;
 import psa.finanzas.service.UpdateCostoService;
+import psa.finanzas.service.DeleteCostoService;
 
 import java.util.List;
 import java.util.UUID;
@@ -21,12 +22,20 @@ public class CostoRolController {
     private final CostoRolService costoRolService;
     private final CreateCostoService createCostoService;
     private final UpdateCostoService updateCostoService;
+    private final DeleteCostoService deleteCostoService;
     private final ConsumoAPIService consumoApiService;
 
-    public CostoRolController(CostoRolService s, CreateCostoService c, UpdateCostoService u, ConsumoAPIService a) {
+    public CostoRolController(
+        CostoRolService s, 
+        CreateCostoService c, 
+        UpdateCostoService u, 
+        DeleteCostoService d, 
+        ConsumoAPIService a
+    ) {
         this.costoRolService = s;
         this.createCostoService = c;
         this.updateCostoService = u;
+        this.deleteCostoService = d;
         this.consumoApiService = a;
     }
 
@@ -64,7 +73,6 @@ public class CostoRolController {
         }
     }
 
-    // --- NUEVO ENDPOINT PARA EDITAR ---
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarCosto(@PathVariable String id, @RequestBody CostoDTO request) {
     	Double costo = Double.valueOf(request.getCosto());
@@ -78,6 +86,16 @@ public class CostoRolController {
             return ResponseEntity.ok(Map.of("message", "Costo actualizado correctamente"));
         } catch (SQLException e) {
             return ResponseEntity.internalServerError().body(Map.of("error", "Error BD: " + e.getMessage()));
+        }
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> eliminarCosto(@PathVariable String id) {
+        try {
+            deleteCostoService.borrar_costo(id);
+            return ResponseEntity.noContent().build();
+        } catch (SQLException e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "Error al eliminar: " + e.getMessage()));
         }
     }
 }
