@@ -25,8 +25,8 @@ graph TB
     
     subgraph "Módulo Finanzas"
         subgraph "Contenedores de Aplicación"
-            W1[Single Page Application (React)]
-            A1[API Application (Spring Boot)]
+            W1["Single Page Application (React)"]
+            A1["API Application (Spring Boot)"]
         end
         
         subgraph "Contenedores de Datos"
