@@ -1,0 +1,33 @@
+name: CI Spring Boot (Gradle)
+
+on:
+  push:
+    branches: [ "main" , "matias2"  ]
+  pull_request:
+    branches: [ "main" , "matias2"  ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run Spotless Apply (format code)
+        run: ./gradlew spotlessApply
+        
+      - name: Run Spotless check
+        run: ./gradlew spotlessCheck
+
+      - name: Build and run tests
+        run: ./gradlew clean test
