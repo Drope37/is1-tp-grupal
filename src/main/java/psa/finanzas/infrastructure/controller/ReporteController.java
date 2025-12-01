@@ -3,6 +3,7 @@ package psa.finanzas.infrastructure.controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import psa.finanzas.domain.CostoProyectoMes;
 import psa.finanzas.domain.Proyecto;
@@ -24,13 +25,12 @@ public class ReporteController {
         this.dbConnection = dbConnection;
     }
 
-    @GetMapping("/mensual")
-    public List<CostoProyectoMes> obtenerReporteMensual() {
+    @GetMapping("/mensual/{anio}")
+    public List<CostoProyectoMes> obtenerReporteMensual(@PathVariable int anio) {
         List<Proyecto> proyectos = consumoAPIService.obtenerProyectos();
 
         CalculadoraCostoProyecto calculadora = new CalculadoraCostoProyecto(dbConnection);
         
-        int anio = 2025;
         return calculadora.calcularCostoProyectos(proyectos, anio);
     }
 }
