@@ -19,8 +19,8 @@ graph TB
     end
     
     subgraph "External Systems"
-        ES1[API Externa PSA (Mulesoft)]
-        ES2[API Gestión Horas (Squad 5)]
+        ES1["API Externa PSA (Mulesoft)"]
+        ES2["API Gestión Horas (Squad 5)"]
     end
     
     subgraph "Módulo Finanzas"
