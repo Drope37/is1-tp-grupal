@@ -19,8 +19,8 @@ graph TB
     end
 
     subgraph "External Systems"
-        ES1[API Gestión Horas (Squad 5)]
-        ES2[PSA Core (MuleSoft)]
+        ES1["API Gestión Horas (Squad 5)"]
+        ES2["PSA Core (MuleSoft)"]
     end
 
     subgraph "Our System"
