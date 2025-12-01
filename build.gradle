@@ -19,6 +19,15 @@ repositories {
     mavenCentral()
 }
 
+sourceSets {
+    test {
+        resources {
+            // agrega esta carpeta para que Gradle copie las .feature al classpath de tests
+            srcDir 'src'
+        }
+    }
+}
+
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-web'
