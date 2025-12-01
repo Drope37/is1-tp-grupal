@@ -5,23 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b3f3cb68-7723-4381-ba5e-645782225143" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules/tpg-squad-01-2025-2c.main.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules/tpg-squad-01-2025-2c.main.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules/tpg-squad-01-2025-2c.test.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules/tpg-squad-01-2025-2c.test.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/package-lock.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/package.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/public/index.html" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/src/App.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/src/index.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/src/index.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/src/pages/CostosPage.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/src/pages/Dashboard.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/src/pages/LoginPage.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/src/pages/ReportesPage.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/src/pages/SelectorModulosPage.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/frontend/psa-finanzas/src/services/api.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/psa/finanzas/CorsConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/psa/finanzas/CorsConfig.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,13 +38,24 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 1
+}]]></component>
+  <component name="ProjectId" id="36EMppWyqhLGtMZuscfQ2DZEtzL" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Gradle.Download Sources.executor": "Run",
     "Gradle.tpg-squad-01-2025-2c [:psa.finanzas.Main.main()].executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "/home/agusdubo/Desktop/IS1/tribu-A-frontend-2025-2C"
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/agusdubo/Desktop/IS1/tpg-squad-01-2025-2c"
   }
 }]]></component>
   <component name="RunManager">
@@ -82,7 +78,21 @@
       </list>
     </recent_temporary>
   </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.27397.103" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b3f3cb68-7723-4381-ba5e-645782225143" name="Changes" comment="" />
+      <created>1764567463132</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1764567463132</updated>
+    </task>
     <servers />
   </component>
 </project>
